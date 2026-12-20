@@ -366,7 +366,13 @@ projects.push(
  {title:'キャラクター画像の制作ライン｜個人での取り組み',
   description:'仕事とは別に、個人で運用しているXのアカウントで、自分で手描きしたオリジナルキャラクターをもとに、AIエージェント2つの分業による投稿画像の制作ラインを作っています。Claudeが作者の分身として投稿案・依頼書の作成と合否の判定を行い、Codexが見本画像をもとに描く仕組みです。作者の判断を「不合格の目安」として文章にしてAIに引き継ぎ、文章ではなく見本の画像で指示することで絵柄を安定させました。2026年11月〜2027年1月前半で約115枚の投稿画像を制作。生成AIを使ったショート動画の制作にも取り組んでいます。',
   details:[],
-  images:[{src:'assets/ai-sns.webp',width:1600,height:1060,caption:'AIエージェント2つで回す制作ラインの流れ（図はイメージ）',alt:'Claudeが投稿案・依頼書・判定を、Codexが画像生成を担い、作者が確認して投稿する6段階の流れを、見本画像・生成した画像・投稿画像の例とともに示す図'}],
+  steps:[
+   {who:'Claude',tone:'claude',title:'投稿案',text:'過去のネタと反応の分析を参照し、半月分の案を出す。'},
+   {who:'Claude',tone:'claude',title:'依頼書',text:'1枚ごとに絵柄・構図・表情と、見本にする過去の投稿画像を指定する。',img:{src:'assets/sns-yuzuyu.webp',caption:'見本に渡す過去の投稿',alt:'ゆず湯につかる猫のキャラクターの水彩風イラスト'}},
+   {who:'Codex',tone:'codex',title:'生成',text:'見本画像をもとに描き、画像と生成ログを保存する。',img:{src:'assets/sns-jizo.webp',caption:'生成した画像',alt:'雪の中でお地蔵さんと並んで手を合わせる猫のキャラクターの墨絵風イラスト'}},
+   {who:'Claude',tone:'claude',title:'判定',text:'作者の判断を書き溜めた「不合格の目安」をもとに、1枚ずつ合否を出す。'},
+   {who:'作者',tone:'me',title:'確認',text:'合格した画像だけを確認し、気づいた点は判断基準に書き足す。'},
+   {who:'作者',tone:'me',title:'投稿',text:'確認した画像を投稿する。',img:{src:'assets/sns-engawa.webp',caption:'投稿画像',alt:'大みそかの夜、縁側でお茶を手に庭を眺める猫の後ろ姿'}}],
   video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}}
 );
 usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案ツール「停電レス・救」", "description": "蓄電池販売企業エクソル（XSOL）のパンフレット制作に向けて市場調査を実施。蓄電池を新たに購入する人、パワーコンディショナーを買い替える人など、ユーザーごとに自分がどこに当てはまり、何をすればメリットを感じられるかがわかる図を展開するよう紙面を企画。最終の仕上げは別のデザイナーが担当しています。", "images": [{"src": "assets/xsol-resq-flowchart.webp", "width": 1994, "height": 1410, "caption": "お客様のニーズ別に最適な製品タイプを振り分けるフローチャート", "alt": "XSOLの蓄電池提案ツール「停電レス・救」より、お客様のニーズ別に太陽光発電・蓄電池の製品タイプA〜Dを振り分けるフローチャート"}], "details": []})-1;
@@ -445,7 +451,15 @@ function showView(view,{resetScroll=false}={}){
     if(typeof index==='object'){const gh=document.createElement('h3');gh.className='group-heading';gh.textContent=index.heading;content.append(gh);if(index.lead){const gl=document.createElement('p');gl.className='group-lead';gl.textContent=index.lead;content.append(gl);}return;}
     const project=projects[index];const article=document.createElement('article');article.className='project';
     let image;
-    if(project.images){
+    if(project.steps){
+      image=document.createElement('ol');image.className='flow-steps';
+      project.steps.forEach((step,i)=>{const li=document.createElement('li');li.className='flow-step tone-'+step.tone;
+        const who=document.createElement('span');who.className='flow-who';who.textContent=step.who;
+        const h=document.createElement('h4');const num=document.createElement('span');num.className='flow-num';num.textContent=String(i+1);h.append(num,step.title);
+        const t=document.createElement('p');t.textContent=step.text;li.append(who,h,t);
+        if(step.img){const f=document.createElement('figure');const a=document.createElement('a');a.href=step.img.src;a.setAttribute('aria-label',step.img.caption+'を拡大表示');const im=document.createElement('img');im.src=step.img.src;im.alt=step.img.alt;im.width=800;im.height=800;im.loading='lazy';a.append(im);a.addEventListener('click',e=>{e.preventDefault();openImage(a.href,im.alt,step.img.caption)});const c=document.createElement('figcaption');c.textContent=step.img.caption;f.append(a,c);li.append(f);}
+        image.append(li);});
+    }else if(project.images){
       image=createGallery(project.images);
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
