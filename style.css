@@ -384,3 +384,6 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
  .viewer-pair-grid{grid-template-columns:minmax(0,1fr);gap:21px}
  .viewer-pair-grid img{max-height:none}
 }
+
+.leaflet-pair>h4{margin:0 0 .6em;font-size:15px;font-weight:700;color:var(--ink)}
+.leaflet-pair+.leaflet-pair{margin-top:26px;padding-top:20px;border-top:1px solid rgba(45,72,84,.17)}

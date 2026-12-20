@@ -424,23 +424,29 @@ const featuredProjects={
 };
 function createPairedPreviews(items,pairs){
   const host=document.createElement('div');host.className='featured-work-gallery';
-  const grid=document.createElement('div');grid.className='featured-work-grid paired-preview-grid';
   for(const [name,frontPath,backPath] of pairs){
-    const front=items.find(item=>item.src===frontPath),back=items.find(item=>item.src===backPath);
+    const front=items.find(i=>i.src===frontPath),back=items.find(i=>i.src===backPath);
     if(!front||!back)continue;
-    const figure=document.createElement('figure');figure.className='featured-work-figure';
-    const button=document.createElement('button');button.type='button';button.className='paired-preview-button';
-    button.setAttribute('aria-label',name+'の表面・裏面を見る');
-    button.setAttribute('aria-haspopup','dialog');
-    const img=document.createElement('img');img.src=front.previewSrc||front.src;img.alt=front.alt;
-    img.width=front.previewWidth||front.width;img.height=front.previewHeight||front.height;img.loading='lazy';img.decoding='async';
-    button.append(img);button.addEventListener('click',()=>openImagePair(name,front,back));
-    const caption=document.createElement('figcaption');const title=document.createElement('strong');title.textContent=name;
-    const hint=document.createElement('span');hint.textContent='表面・裏面を見る';caption.append(title,hint);
-    figure.append(button,caption);grid.append(figure);
+    const row=document.createElement('section');row.className='leaflet-pair';
+    const title=document.createElement('h4');title.textContent=name;
+    const grid=document.createElement('div');grid.className='featured-work-grid paired-preview-grid';
+    for(const [side,item,interactive] of [['表面',front,true],['裏面',back,false]]){
+      const figure=document.createElement('figure');figure.className='featured-work-figure';
+      const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
+      img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;img.loading='lazy';img.decoding='async';
+      const caption=document.createElement('figcaption');const label=document.createElement('strong');label.textContent=side;caption.append(label);
+      if(interactive){
+        const button=document.createElement('button');button.type='button';button.className='paired-preview-button';
+        button.setAttribute('aria-label',name+'の表面・裏面を見る');button.setAttribute('aria-haspopup','dialog');
+        button.append(img);button.addEventListener('click',()=>openImagePair(name,front,back));figure.append(button);
+        const hint=document.createElement('span');hint.textContent='両面を拡大';caption.append(hint);
+      }else figure.append(img);
+      figure.append(caption);grid.append(figure);
+    }
+    row.append(title,grid);host.append(row);
   }
-  if(!grid.children.length)return createGallery(items);
-  host.append(grid);return host;
+  if(!host.children.length)return createGallery(items);
+  return host;
 }
 function createFeaturedGallery(items,config){
   if(config.pairs)return createPairedPreviews(items,config.pairs);
