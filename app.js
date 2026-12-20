@@ -383,7 +383,7 @@ usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案
 usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッケージデザイン（入選）',
   description:'成安造形大学在学中に制作し、「おいしい東北パッケージデザイン展2015」学生部門で入選したパッケージ。福島県のきゅうりの漬け物を題材にしています。漬け物の食べ方は人それぞれで、切ってお皿に盛る人もいれば、そのままかぶりつきたい人もいます。そこで、夏は外へ持ち出してかぶりつけて、家では食べる分だけ切って残りを箱ごと冷蔵庫で保存できる、色々な食べ方に応えるパッケージを考えました。形は少し曲がったきゅうりを思わせる、ゆるやかにねじれた縦長の箱です。商品名の「んめ〜」は現地の方言で「うまい」という意味で、地元の方に親しみを持ってもらえる名前にしました。ロゴは筆で何度も書いて検討した手描き文字です。',
   details:[],
-  images:[{src:'assets/student-cucumber-catalog.webp',width:1132,height:980,caption:'作品集に掲載された入選作品',alt:'緑のグラデーションにきゅうりの粒を描いた、ねじれた縦長の箱3本。手描きの「福島の んめ〜きゅうり」のロゴ入り'},
+  images:[{src:'assets/student-cucumber-catalog.webp',width:1090,height:1065,caption:'作品集に掲載された入選作品',alt:'緑のグラデーションにきゅうりの粒を描いた、ねじれた縦長の箱3本。手描きの「福島の んめ〜きゅうり」のロゴ入り'},
    {src:'assets/student-cucumber-photo.webp',width:1132,height:1472,caption:'手に持ったところ',alt:'ねじれた縦長のきゅうりのパッケージを手に持った写真'},
    {src:'assets/student-cucumber-net.webp',width:1132,height:1601,caption:'展開図',alt:'ねじれた形に組み上がるパッケージの展開図。「旨さのきわみ 夏秋きゅうり」のコピー入り'},
    {src:'assets/student-cucumber-logo.webp',width:1600,height:1425,caption:'ロゴの手描き検討',alt:'筆で何度も書いた「んめ〜」「きゅうり」の文字の検討'}]})-1;
