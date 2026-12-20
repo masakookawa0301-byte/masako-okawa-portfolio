@@ -377,7 +377,11 @@ projects.push(
    {src:'assets/sns-jizo.webp',caption:'雪のお地蔵さん',alt:'雪の中でお地蔵さんと並んで手を合わせる猫のキャラクターの墨絵風イラスト'},
    {src:'assets/sns-daikon.webp',caption:'大根でよろける',alt:'八百屋の前で大きな大根を抱えてよろける猫のキャラクター'},
    {src:'assets/sns-engawa.webp',caption:'大みそかの縁側',alt:'大みそかの夜、縁側でお茶を手に庭を眺める猫の後ろ姿'}],
-  video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}}
+  video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}},
+ {title:'ウェディングフェアのチラシ｜MCP連携で制作',
+  description:'個人での取り組みとして、ClaudeをMCPで外部ツールと連携し、自分の過去の制作物を読み込ませたうえでチラシを制作しました。題材は架空のホテルのウェディングフェアで、ホテル名・住所・電話番号・QRコードはすべてサンプルです。',
+  details:[],
+  images:[{src:'assets/ai-wedding-flyer.webp',width:827,height:1169,caption:'架空のホテルのウェディングフェアのチラシ（作例）',alt:'森のチャペルで挙式する新郎新婦の写真を大きく使い、開催日、料理の試食・会場見学・個別相談の3つの内容、予約案内を配置したA4縦のチラシ'}]}
 );
 usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案ツール「停電レス・救」", "description": "蓄電池販売企業エクソル（XSOL）のパンフレット制作に向けて市場調査を実施。蓄電池を新たに購入する人、パワーコンディショナーを買い替える人など、ユーザーごとに自分がどこに当てはまり、何をすればメリットを感じられるかがわかる図を展開するよう紙面を企画。最終の仕上げは別のデザイナーが担当しています。", "images": [{"src": "assets/xsol-resq-flowchart.webp", "width": 1994, "height": 1410, "caption": "お客様のニーズ別に最適な製品タイプを振り分けるフローチャート", "alt": "XSOLの蓄電池提案ツール「停電レス・救」より、お客様のニーズ別に太陽光発電・蓄電池の製品タイプA〜Dを振り分けるフローチャート"}], "details": []})-1;
 usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッケージデザイン（入選）',
@@ -401,7 +405,7 @@ usb.water=projects.push({title:'Water For Life｜水滴と花のタイポグラ�
   details:[],
   images:[{src:'assets/student-water-drop.webp',width:1132,height:1597,caption:'水滴で描いた「水」',alt:'青いグラデーションの上に、透明な水滴を並べて「水」の字を形づくったポスター'},
    {src:'assets/student-water-flower.webp',width:1132,height:1599,caption:'花で描いた「水」（シリーズ展開）',alt:'黒い地面の上に、色とりどりの花と葉を並べて「水」の字を形づくったポスター'}]})-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu]};
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
