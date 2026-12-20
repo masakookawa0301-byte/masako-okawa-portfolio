@@ -409,7 +409,7 @@ usb.grad=projects.push({title:'卒業制作｜クリエイターに必要な現�
   description:'卒業制作として、クリエイターが知っておきたい広告・IT・マーケティングの知識を、イラストと図で紹介する展示パネルを制作しました。メインのパネル「Brand equity」では、経営学者D・A・アーカーが整理した4つの要素（ブランド認知・知覚品質・ブランド・ロイヤリティ・ブランド連想）を、アーカーの似顔絵と番号つきの短い説明で読みやすくまとめています。展示にあたっては、幅5.5mの壁面にパネルをどう並べるかを、寸法入りの配置図で計画しました。',
   details:[],
   images:[{src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'},
-   {src:'assets/student-grad-wall-plan.webp',width:1600,height:873,caption:'壁面の配置計画',alt:'幅5520mmの壁面に、パネルや帯状の展示物を並べた寸法入りの配置図。右に身長の目安となる人のシルエット'}]})-1;
+   {src:'assets/student-grad-wall-plan.webp',width:2400,height:1440,caption:'壁面の展示計画（当時の図をポートフォリオ用に整理）',alt:'幅5520mm・高さ3050mmの壁面に、Brand equityなどのパネル、帯状のイラスト、テーマ別の台を並べた寸法入りの展示レイアウト図。右に身長1500mmの人のシルエット'}]})-1;
 const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.grad,usb.phiten,usb.water,usb.otsu]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
