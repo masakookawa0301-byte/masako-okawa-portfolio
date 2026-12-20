@@ -406,7 +406,7 @@ usb.water=projects.push({title:'Water For Life｜水滴と花のタイポグラ�
   images:[{src:'assets/student-water-drop.webp',width:1132,height:1597,caption:'水滴で描いた「水」',alt:'青いグラデーションの上に、透明な水滴を並べて「水」の字を形づくったポスター'},
    {src:'assets/student-water-flower.webp',width:1132,height:1599,caption:'花で描いた「水」（シリーズ展開）',alt:'黒い地面の上に、色とりどりの花と葉を並べて「水」の字を形づくったポスター'}]})-1;
 usb.grad=projects.push({title:'卒業制作｜クリエイターに必要な現代知識（展示パネル）',
-  description:'卒業制作として、クリエイターが知っておきたい広告・IT・マーケティングの知識を、イラストと図で紹介する展示パネルを制作しました。メインのパネル「Brand equity」では、経営学者D・A・アーカーが整理した4つの要素（ブランド認知・知覚品質・ブランド・ロイヤリティ・ブランド連想）を、アーカーの似顔絵と番号つきの短い説明で読みやすくまとめています。展示にあたっては、壁面にパネルや台をどう並べるかを、寸法入りの配置図で計画しました。',
+  description:'卒業制作として、クリエイターが知っておきたい広告・IT・マーケティングの知識を、イラストと図で紹介する展示パネルを制作しました。メインのパネル「Brand equity」では、経営学者D・A・アーカーが整理した4つの要素（ブランド認知・知覚品質・ブランド・ロイヤリティ・ブランド連想）を、アーカーの似顔絵と番号つきの短い説明で読みやすくまとめています。展示計画も担当し、壁面にパネルや台をどう並べるかを、寸法入りの配置図で計画しました。',
   details:[],
   images:[{src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'},
    {src:'assets/student-grad-wall-plan.webp',width:2506,height:2326,caption:'壁面の展示レイアウト（当時の展示計画をもとに作図）',alt:'高さ3050mmの壁面に、タイトル、マンガ、緑の帯状のイラスト、Brand equityとBrand loyaltyのパネルを並べ、床にAdvertisingの台を置いた寸法入りのレイアウト図。右に身長1500mmの人のシルエット'}]})-1;
