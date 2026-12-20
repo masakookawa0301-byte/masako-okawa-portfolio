@@ -371,7 +371,7 @@ projects.push(
 );
 usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案ツール「停電レス・救」", "description": "蓄電池販売企業エクソル（XSOL）のパンフレット制作に向けて市場調査を実施。蓄電池を新たに購入する人、パワーコンディショナーを買い替える人など、ユーザーごとに自分がどこに当てはまり、何をすればメリットを感じられるかがわかる図を展開するよう紙面を企画。最終の仕上げは別のデザイナーが担当しています。", "images": [{"src": "assets/xsol-resq-flowchart.webp", "width": 1994, "height": 1410, "caption": "お客様のニーズ別に最適な製品タイプを振り分けるフローチャート", "alt": "XSOLの蓄電池提案ツール「停電レス・救」より、お客様のニーズ別に太陽光発電・蓄電池の製品タイプA〜Dを振り分けるフローチャート"}], "details": []})-1;
 usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッケージデザイン',
-  description:'福島のきゅうりを題材にした、学生時代のパッケージデザイン。きゅうりの形に合わせてゆるやかにねじれる縦長の箱を、展開図から設計しました。商品名のロゴは筆で何度も書いて検討した手描き文字です。',
+  description:'成安造形大学在学中に、コンペ「おいしい東北パッケージデザイン展2015」へ向けて制作したパッケージ。福島県の課題商品「旨さの極みきゅうり」をもとに、きゅうりの形に合わせてゆるやかにねじれる縦長の箱を、展開図から設計しました。商品名のロゴは筆で何度も書いて検討した手描き文字です。',
   details:[],
   images:[{src:'assets/student-cucumber-photo.webp',width:1132,height:1698,caption:'完成したパッケージ',alt:'緑のグラデーションにきゅうりの粒を描いた、ねじれた縦長の箱。手描きの「福島の んめ〜きゅうり」のロゴ入り'},
    {src:'assets/student-cucumber-net.webp',width:1132,height:1601,caption:'展開図',alt:'ねじれた形に組み上がるパッケージの展開図。「旨さのきわみ 夏秋きゅうり」のコピー入り'},
@@ -440,7 +440,7 @@ function showView(view,{resetScroll=false}={}){
     content.animate?.([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
   }
   if(view==='profile'){content.append(profile.content.cloneNode(true));mountWorkLoop();return;}
-  const heading=document.createElement('h2');heading.className='section-heading';heading.dataset.kicker={design:'GRAPHIC DESIGN',illustration:'ILLUSTRATION & DIRECTION',research:'RESEARCH & INSIGHT',ai:'AI & WORKFLOW',student:'STUDENT WORKS'}[view];const headingText=document.createElement('span');headingText.textContent={design:'Design',illustration:'Illustration',research:'Research',ai:'AI',student:'Student'}[view];heading.append(headingText);content.append(heading);
+  const heading=document.createElement('h2');heading.className='section-heading';heading.dataset.kicker={design:'GRAPHIC DESIGN',illustration:'ILLUSTRATION & DIRECTION',research:'RESEARCH & INSIGHT',ai:'AI & WORKFLOW',student:'EXTRA'}[view];const headingText=document.createElement('span');headingText.textContent={design:'Design',illustration:'Illustration',research:'Research',ai:'AI',student:'学生時代の制作'}[view];heading.append(headingText);content.append(heading);
   panels[view].forEach(index=>{
     if(typeof index==='object'){const gh=document.createElement('h3');gh.className='group-heading';gh.textContent=index.heading;content.append(gh);if(index.lead){const gl=document.createElement('p');gl.className='group-lead';gl.textContent=index.lead;content.append(gl);}return;}
     const project=projects[index];const article=document.createElement('article');article.className='project';
