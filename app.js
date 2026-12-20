@@ -491,7 +491,7 @@ function createWorkshopPreview(items){
   const host=document.createElement('div');host.className='featured-work-gallery workshop-preview';
   const top=document.createElement('div');top.className='featured-work-grid';
   top.append(
-    makeCoverFigure(flyer,'告知チラシ｜クリックで表裏を表示',()=>openImagePair('公開勉強会の告知チラシ',flyer,workshopFlyerBack),'表裏とも拡大表示'),
+    makeCoverFigure(flyer,'告知チラシ｜クリックで表裏を表示',()=>openImagePair('公開勉強会の告知チラシ',flyer,workshopFlyerBack,true),'表裏とも拡大表示'),
     makeCoverFigure(line,'LINE｜配信画像')
   );
   const reading=makeCoverFigure(report,'情報誌「学校とICT」｜クリックで全4見開きを表示',()=>openWorkshopReport([report,...workshopReportSpreads]),'全4見開きで拡大表示');
@@ -663,9 +663,10 @@ const viewerPair=document.createElement('section');
 viewerPair.className='viewer-pair-content';
 viewerPair.hidden=true;
 viewerCaption.after(viewerPair);
-function openImagePair(name,front,back){
+function openImagePair(name,front,back,isWorkshop=false){
  viewer.classList.remove('viewer-long');
  viewer.classList.add('viewer-pair');
+ viewer.classList.toggle('viewer-workshop-pair',isWorkshop);
  viewer.setAttribute('aria-label',name+'の表面と裏面');
  const title=document.createElement('h2');title.textContent=name;
  const grid=document.createElement('div');grid.className='viewer-pair-grid';
@@ -705,7 +706,7 @@ viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()}
 viewer.addEventListener('close',()=>{
  document.body.classList.remove('viewer-open');
  viewerImage.removeAttribute('src');
- viewer.classList.remove('viewer-pair','viewer-report');
+ viewer.classList.remove('viewer-pair','viewer-report','viewer-workshop-pair');
  viewerPair.hidden=true;viewerPair.replaceChildren();
  viewer.setAttribute('aria-label','作品の拡大表示');
 });

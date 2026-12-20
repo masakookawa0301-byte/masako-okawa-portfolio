@@ -408,3 +408,13 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 #image-viewer.viewer-report .viewer-pair-content{width:min(100%,1120px)}
 #image-viewer.viewer-report .viewer-report-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 #image-viewer.viewer-report .viewer-report-grid img{max-height:none}
+
+/* Keep the workshop’s two A4 pages and their captions on the same compact, centered grid. */
+#image-viewer.viewer-workshop-pair .viewer-pair-content{--workshop-gap:18px;--workshop-sheet-width:min(570px,calc((100dvh - 170px) * .7068));width:min(100%,calc(2 * var(--workshop-sheet-width) + var(--workshop-gap)))}
+#image-viewer.viewer-workshop-pair .viewer-pair-grid{gap:var(--workshop-gap)}
+#image-viewer.viewer-workshop-pair .viewer-pair-grid img{max-height:none}
+#image-viewer.viewer-workshop-pair .viewer-close{top:max(16px,env(safe-area-inset-top));right:max(24px,env(safe-area-inset-right));display:grid;place-items:center;box-sizing:border-box}
+@media(max-width:650px){
+ #image-viewer.viewer-workshop-pair .viewer-pair-content{width:min(100%,430px)}
+ #image-viewer.viewer-workshop-pair .viewer-close{right:max(16px,env(safe-area-inset-right))}
+}
