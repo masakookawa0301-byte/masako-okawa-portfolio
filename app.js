@@ -348,7 +348,7 @@ for(const t of ['UNION｜タベゴロー卓上カレンダー','クラウディ�
 const aiStart=projects.length;
 projects.push(
  {title:'校正エージェント｜朱書きの自動転記',
-  description:'校正チームと共同で、Geminiを使った校正エージェントを作成しました。ページ数が多い原稿でも校正の品質が落ちないよう、確認作業を複数のサブエージェントに分担させる仕組みを構築。さらにGitLab上でPythonを使い、校正結果をPDFに朱書きとして自動で書き込む仕組みを開発しました。',
+  description:'校正チームと共同で、Geminiを使った校正エージェントを作成しました。ページ数が多い原稿でも校正の品質が落ちないよう、確認作業を複数のサブエージェントに分担させる仕組みを構築。さらにGitLab上でPythonを使い、校正結果をPDFに朱書きとして自動で書き込む仕組みを開発。社内で使えるようGitLab Pagesで公開し、校正エージェントの出力の最後にこの仕組みを案内する運用にしました。',
   details:[],
   images:[{src:'assets/ai-proofreading.webp',width:1600,height:960,caption:'校正エージェントの指摘をPDFの朱書きへ自動転記する流れ（図はイメージ）',alt:'複数ページのPDF原稿を、Geminiの校正エージェントが複数のサブエージェントに分担して確認し、GitLabとPythonで校正結果をPDFに朱書きとして自動記入する流れを示す図'}]},
  {title:'デジタル検版アプリ｜朱書き漏れの防止',
