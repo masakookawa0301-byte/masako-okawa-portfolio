@@ -412,15 +412,38 @@ usb.grad=projects.push({title:'卒業制作｜展示パネルと展示計画',
    {src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'}]})-1;
 const featuredProjects={
   'ダイイチ｜婦人服ブランドのリーフレット':{
-    items:[['assets/portfolio-daiichi-1.webp','リーフレット A｜表面'],['assets/daiichi-scan-1.webp','リーフレット B｜表面']],
-    moreLabel:'裏面を見る'
+    pairs:[
+      ['リーフレット A','assets/portfolio-daiichi-1.webp','assets/portfolio-daiichi-2.webp'],
+      ['リーフレット B','assets/daiichi-scan-1.webp','assets/daiichi-scan-2.webp']
+    ]
   },
   '通信教材「ポピー」｜外表紙の企画・ディレクション':{
     items:[['assets/popy-5-2019-08.webp','8月号｜ブラジル'],['assets/popy-2-1.webp','10月号｜日本'],['assets/popy-1-1.webp','12月号｜カナダ']],
     moreLabel:'ほかの号を見る'
   }
 };
+function createPairedPreviews(items,pairs){
+  const host=document.createElement('div');host.className='featured-work-gallery';
+  const grid=document.createElement('div');grid.className='featured-work-grid paired-preview-grid';
+  for(const [name,frontPath,backPath] of pairs){
+    const front=items.find(item=>item.src===frontPath),back=items.find(item=>item.src===backPath);
+    if(!front||!back)continue;
+    const figure=document.createElement('figure');figure.className='featured-work-figure';
+    const button=document.createElement('button');button.type='button';button.className='paired-preview-button';
+    button.setAttribute('aria-label',name+'の表面・裏面を見る');
+    button.setAttribute('aria-haspopup','dialog');
+    const img=document.createElement('img');img.src=front.previewSrc||front.src;img.alt=front.alt;
+    img.width=front.previewWidth||front.width;img.height=front.previewHeight||front.height;img.loading='lazy';img.decoding='async';
+    button.append(img);button.addEventListener('click',()=>openImagePair(name,front,back));
+    const caption=document.createElement('figcaption');const title=document.createElement('strong');title.textContent=name;
+    const hint=document.createElement('span');hint.textContent='表面・裏面を見る';caption.append(title,hint);
+    figure.append(button,caption);grid.append(figure);
+  }
+  if(!grid.children.length)return createGallery(items);
+  host.append(grid);return host;
+}
 function createFeaturedGallery(items,config){
+  if(config.pairs)return createPairedPreviews(items,config.pairs);
   const host=document.createElement('div');host.className='featured-work-gallery';
   const grid=document.createElement('div');grid.className='featured-work-grid'+(config.items.length===3?' featured-work-grid-three':'');
   const featured=new Set();
@@ -555,6 +578,25 @@ showView(currentView());
 const viewer=document.querySelector('#image-viewer');
 const viewerImage=document.querySelector('#viewer-image');
 const viewerCaption=document.querySelector('#viewer-caption');
+const viewerPair=document.createElement('section');
+viewerPair.className='viewer-pair-content';
+viewerPair.hidden=true;
+viewerCaption.after(viewerPair);
+function openImagePair(name,front,back){
+ viewer.classList.remove('viewer-long');
+ viewer.classList.add('viewer-pair');
+ viewer.setAttribute('aria-label',name+'の表面と裏面');
+ const title=document.createElement('h2');title.textContent=name;
+ const grid=document.createElement('div');grid.className='viewer-pair-grid';
+ for(const [label,item] of [['表面',front],['裏面',back]]){
+   const figure=document.createElement('figure');
+   const caption=document.createElement('figcaption');caption.textContent=label;
+   const img=document.createElement('img');img.src=item.src;img.alt=item.alt;img.width=item.width;img.height=item.height;img.decoding='async';
+   figure.append(caption,img);grid.append(figure);
+ }
+ viewerPair.replaceChildren(title,grid);viewerPair.hidden=false;
+ viewer.showModal();viewer.scrollTop=0;document.body.classList.add('viewer-open');
+}
 function openImage(src,alt,caption,isLong=false){
  viewer.classList.toggle('viewer-long',isLong);
  viewerImage.src=src;viewerImage.alt=alt;viewerCaption.textContent=caption.replace('（上部プレビュー・クリックで全体）','');
@@ -562,7 +604,13 @@ function openImage(src,alt,caption,isLong=false){
 }
 document.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
-viewer.addEventListener('close',()=>{document.body.classList.remove('viewer-open');viewerImage.removeAttribute('src')});
+viewer.addEventListener('close',()=>{
+ document.body.classList.remove('viewer-open');
+ viewerImage.removeAttribute('src');
+ viewer.classList.remove('viewer-pair');
+ viewerPair.hidden=true;viewerPair.replaceChildren();
+ viewer.setAttribute('aria-label','作品の拡大表示');
+});
 
 // Keep category and keyboard scroll targets below the mobile navigation.
 const mobileSidebar=document.querySelector('.sidebar');
