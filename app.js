@@ -405,12 +405,12 @@ usb.water=projects.push({title:'Water For Life｜水滴と花のタイポグラ�
   details:[],
   images:[{src:'assets/student-water-drop.webp',width:1132,height:1597,caption:'水滴で描いた「水」',alt:'青いグラデーションの上に、透明な水滴を並べて「水」の字を形づくったポスター'},
    {src:'assets/student-water-flower.webp',width:1132,height:1599,caption:'花で描いた「水」（シリーズ展開）',alt:'黒い地面の上に、色とりどりの花と葉を並べて「水」の字を形づくったポスター'}]})-1;
-usb.grad=projects.push({title:'卒業制作｜クリエイターに必要な現代知識（展示パネル）',
-  description:'卒業制作として、クリエイターが知っておきたい広告・IT・マーケティングの知識を、イラストと図で紹介する展示パネルを制作しました。メインのパネル「Brand equity」では、経営学者D・A・アーカーが整理した4つの要素（ブランド認知・知覚品質・ブランド・ロイヤリティ・ブランド連想）を、アーカーの似顔絵と番号つきの短い説明で読みやすくまとめています。展示計画も担当し、壁面にパネルや台をどう並べるかを、寸法入りの配置図で計画しました。',
-  details:[],
-  images:[{src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'},
-   {src:'assets/student-grad-wall-plan.webp',width:2506,height:2326,caption:'壁面の展示レイアウト（当時の展示計画をもとに作図）',alt:'高さ3050mmの壁面に、タイトル、マンガ、緑の帯状のイラスト、Brand equityとBrand loyaltyのパネルを並べ、床にAdvertisingの台を置いた寸法入りのレイアウト図。右に身長1500mmの人のシルエット'}]})-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.grad,usb.phiten,usb.water,usb.otsu]};
+usb.grad=projects.push({title:'卒業制作｜展示パネルと展示計画',
+  description:'広告・IT・マーケティングの用語を、イラストと図で紹介する学生制作です。展示計画では、幅5,520mmの壁面に3テーマを配置し、パネルやポスターのサイズ、間隔、掲出高さを正面図で検討しました。',
+  details:[['PANEL','「Brand equity」のパネルでは、D・A・アーカーの似顔絵と番号付きの短い解説を組み合わせ、ブランド・エクイティの4要素を整理しました。']],
+  images:[{src:'assets/student-grad-original-wall-plan.webp',width:2048,height:1228,caption:'展示計画案｜当時の図面をもとに整理',alt:'幅5520mmの壁面に広告、IT、マーケティングの3テーマの展示物を配置した計画案。パネル寸法、間隔、掲出高さと、人の身長との比較を記載。破線は未完成・配置予定の枠。'},
+   {src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'}]})-1;
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
