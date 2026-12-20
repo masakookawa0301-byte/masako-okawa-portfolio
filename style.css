@@ -344,3 +344,9 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .sample-grid img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 4px 16px rgba(30,45,70,.12)}
 .sample-grid figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 @media(max-width:650px){.sample-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+/* 日本語の改行（PCのみ）：文節で折り返し（assets/linebreak.js）、行頭の約物を避け、最後の行が1〜2文字だけになるのを減らす */
+@media(min-width:651px){.phrase{word-break:keep-all;overflow-wrap:anywhere}#content{line-break:strict}#content p,#content li,#content figcaption{text-wrap:pretty}#content h1,#content h2,#content h3,#content h4{text-wrap:balance}}
+/* PCでは見出しの線を本文の幅（640px）にそろえる */
+@media(min-width:651px){.content>h2.section-heading:after,.profile-bio h3.section-heading:after{width:min(100%,640px)}.group-heading{max-width:640px}}
+/* PCでは青いメニュー欄と本文のあいだを広めにとる */
+@media(min-width:1101px){.content{padding-left:40px}}
