@@ -48,12 +48,15 @@ projects[5].images=[
  {src:'assets/union-calendar-2.webp',caption:'日付とキャラクターを用いた紙面の詳細',alt:'タベゴローのイラスト、バナナの豆知識や流通の図解を掲載したカレンダーの紙面',width:2400,height:1800}
 ];
 projects[3].title='通信教材「ポピー」｜外表紙の企画・ディレクション';
-projects[3].description='通信教材「ポピー」の外表紙を約1年半担当。企画考案、進捗管理、イラスト発注、デザイン制作まで進行しました。地図とクイズを組み合わせて学びへの興味を引き出す表紙から、題材と色合いの異なる5点を選んで掲載しています。';
+projects[3].description='通信教材「ポピー」の外表紙を約1年半担当。企画考案、進捗管理、イラスト発注、デザイン制作まで進行しました。各地の文化や名所を地図とクイズで紹介した外表紙を掲載しています。';
 projects[3].details=[];
 projects[3].images=[
  {src:'assets/popy-5-2019-04.webp',width:2527,height:1701,caption:'小学ポピー5年・2019年4月号 外表紙',alt:'ヨーロッパの地図とクイズを組み合わせた小学ポピー5年4月号の外表紙'},
+ {src:'assets/popy-5-2019-07.webp',width:2550,height:1730,caption:'小学ポピー5年・2019年7月号 外表紙',alt:'地図とクイズを組み合わせた小学ポピー5年7月号の外表紙'},
  {src:'assets/popy-5-2019-08.webp',width:2527,height:1701,caption:'小学ポピー5年・2019年8月号 外表紙',alt:'ブラジルの地図とクイズを組み合わせた小学ポピー5年8月号の外表紙'},
+ {src:'assets/popy-6-2019-09.webp',width:2550,height:1730,caption:'小学ポピー6年・2019年9月号 外表紙',alt:'地図とクイズを組み合わせた小学ポピー6年9月号の外表紙'},
  {src:'assets/popy-2-1.webp',width:2504,height:1701,caption:'小学ポピー5年・2019年10月号 外表紙',alt:'日本地図と各地の文化・名所を題材にしたクイズを組み合わせた小学ポピー5年10月号の外表紙'},
+ {src:'assets/popy-6-2019-11.webp',width:2550,height:1730,caption:'小学ポピー6年・2019年11月号 外表紙',alt:'地図とクイズを組み合わせた小学ポピー6年11月号の外表紙'},
  {src:'assets/popy-1-1.webp',width:2516,height:1701,caption:'小学ポピー6年・2019年12月号 外表紙',alt:'カナダの地図とクイズを組み合わせた小学ポピー6年12月号の外表紙'},
  {src:'assets/popy-5-2020-01.webp',width:2516,height:1701,caption:'小学ポピー5年・2020年1月号 外表紙',alt:'ロシアの地図とクイズを組み合わせた小学ポピー5年1月号の外表紙'}
 ];
@@ -419,7 +422,9 @@ const featuredProjects={
   },
   '通信教材「ポピー」｜外表紙の企画・ディレクション':{
     items:[['assets/popy-5-2019-08.webp','8月号｜ブラジル'],['assets/popy-2-1.webp','10月号｜日本'],['assets/popy-1-1.webp','12月号｜カナダ']],
-    moreLabel:'ほかの号を見る'
+    moreLabel:'ほかの号・コンペ案を見る',
+    archive:true,
+    competition:{src:'assets/popy-6-cover-competition.webp',width:524,height:734,caption:'小学ポピー6年・4月号｜コンペ提出案',alt:'キリンと棒高跳びを題材にした小学ポピー6年4月号の表紙コンペ提出案'}
   }
 };
 function createPairedPreviews(items,pairs){
@@ -448,22 +453,26 @@ function createPairedPreviews(items,pairs){
   if(!host.children.length)return createGallery(items);
   return host;
 }
+function makeCoverFigure(item,label){
+  const figure=document.createElement('figure');figure.className='featured-work-figure';
+  const link=document.createElement('a');link.href=item.src;
+  link.setAttribute('aria-label',label+'を拡大表示');
+  const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
+  img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;
+  img.loading='lazy';img.decoding='async';
+  link.addEventListener('click',e=>{e.preventDefault();openImage(link.href,img.alt,label)});
+  const caption=document.createElement('figcaption');caption.textContent=label;
+  link.append(img);figure.append(link,caption);return figure;
+}
 function createFeaturedGallery(items,config){
   if(config.pairs)return createPairedPreviews(items,config.pairs);
   const host=document.createElement('div');host.className='featured-work-gallery';
-  const grid=document.createElement('div');grid.className='featured-work-grid'+(config.items.length===3?' featured-work-grid-three':'');
+  const grid=document.createElement('div');grid.className='featured-work-grid'+(config.archive?' popy-hero-grid':config.items.length===3?' featured-work-grid-three':'');
   const featured=new Set();
   for(const [src,label] of config.items){
     const item=items.find(i=>i.src===src);if(!item)continue;
     featured.add(src);
-    const figure=document.createElement('figure');figure.className='featured-work-figure';
-    const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',label+'を拡大表示');
-    const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
-    img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;
-    img.loading='lazy';img.decoding='async';
-    link.addEventListener('click',e=>{e.preventDefault();openImage(link.href,img.alt,label)});
-    const caption=document.createElement('figcaption');caption.textContent=label;
-    link.append(img);figure.append(link,caption);grid.append(figure);
+    grid.append(makeCoverFigure(item,label));
   }
   if(!featured.size)return createGallery(items);
   host.append(grid);
@@ -471,12 +480,30 @@ function createFeaturedGallery(items,config){
   if(additional.length){
     const details=document.createElement('details');details.className='featured-work-more';
     const summary=document.createElement('summary');summary.textContent=config.moreLabel;details.append(summary);
-    details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)details.append(createGallery(additional))});
+    details.addEventListener('toggle',()=>{
+      if(!details.open||details.children.length!==1)return;
+      if(!config.archive){details.append(createGallery(additional));return;}
+      const archive=document.createElement('div');archive.className='popy-archive-grid';
+      archive.append(...additional.map(item=>makeCoverFigure(item,item.caption)));
+      details.append(archive);
+      if(config.competition){
+        const section=document.createElement('section');section.className='popy-competition';
+        const heading=document.createElement('h4');heading.textContent='表紙コンペ提出案';
+        section.append(heading,makeCoverFigure(config.competition,config.competition.caption));
+        details.append(section);
+      }
+    });
     host.append(details);
   }
   return host;
 }
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
+usb.anniversary=projects.push({
+  title:'エクジット｜10周年記念ロゴ',
+  description:'エクジットの10周年を記念したロゴデザイン。',
+  details:[],
+  images:[{src:'assets/exit-10th-anniversary.png',width:160,height:178,caption:'10周年記念ロゴ',alt:'赤と金で10th Anniversaryを表現したエクジットの10周年記念ロゴ'}]
+})-1;
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
@@ -543,7 +570,7 @@ function showView(view,{resetScroll=false}={}){
   const heading=document.createElement('h2');heading.className='section-heading';heading.dataset.kicker={design:'GRAPHIC DESIGN',illustration:'ILLUSTRATION & DIRECTION',research:'RESEARCH & INSIGHT',ai:'AI & WORKFLOW',student:'EXTRA'}[view];const headingText=document.createElement('span');headingText.textContent={design:'Design',illustration:'Illustration',research:'Research',ai:'AI',student:'学生時代の制作'}[view];heading.append(headingText);content.append(heading);
   panels[view].forEach(index=>{
     if(typeof index==='object'){const gh=document.createElement('h3');gh.className='group-heading';gh.textContent=index.heading;content.append(gh);if(index.lead){const gl=document.createElement('p');gl.className='group-lead';gl.textContent=index.lead;content.append(gl);}return;}
-    const project=projects[index];const article=document.createElement('article');article.className='project';
+    const project=projects[index];const article=document.createElement('article');article.className=index===usb.anniversary?'project anniversary-logo-project':'project';
     let image;
     if(project.steps){
       image=document.createElement('ol');image.className='flow-steps';
