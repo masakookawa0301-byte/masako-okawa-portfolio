@@ -410,6 +410,43 @@ usb.grad=projects.push({title:'卒業制作｜展示パネルと展示計画',
   details:[['PANEL','「Brand equity」のパネルでは、D・A・アーカーの似顔絵と番号付きの短い解説を組み合わせ、ブランド・エクイティの4要素を整理しました。']],
   images:[{src:'assets/student-grad-original-wall-plan.webp',width:2048,height:1228,caption:'展示計画案｜当時の図面をもとに整理',alt:'幅5520mmの壁面に広告、IT、マーケティングの3テーマの展示物を配置した計画案。パネル寸法、間隔、掲出高さと、人の身長との比較を記載。破線は未完成・配置予定の枠。'},
    {src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'}]})-1;
+const featuredProjects={
+  'ダイイチ｜婦人服ブランドのリーフレット':{
+    items:[['assets/portfolio-daiichi-1.webp','リーフレット A｜表面'],['assets/daiichi-scan-1.webp','リーフレット B｜表面']],
+    moreLabel:'裏面を見る'
+  },
+  '通信教材「ポピー」｜外表紙の企画・ディレクション':{
+    items:[['assets/popy-5-2019-08.webp','8月号｜ブラジル'],['assets/popy-2-1.webp','10月号｜日本'],['assets/popy-1-1.webp','12月号｜カナダ']],
+    moreLabel:'ほかの号を見る'
+  }
+};
+function createFeaturedGallery(items,config){
+  const host=document.createElement('div');host.className='featured-work-gallery';
+  const grid=document.createElement('div');grid.className='featured-work-grid'+(config.items.length===3?' featured-work-grid-three':'');
+  const featured=new Set();
+  for(const [src,label] of config.items){
+    const item=items.find(i=>i.src===src);if(!item)continue;
+    featured.add(src);
+    const figure=document.createElement('figure');figure.className='featured-work-figure';
+    const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',label+'を拡大表示');
+    const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
+    img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;
+    img.loading='lazy';img.decoding='async';
+    link.addEventListener('click',e=>{e.preventDefault();openImage(link.href,img.alt,label)});
+    const caption=document.createElement('figcaption');caption.textContent=label;
+    link.append(img);figure.append(link,caption);grid.append(figure);
+  }
+  if(!featured.size)return createGallery(items);
+  host.append(grid);
+  const additional=items.filter(item=>!featured.has(item.src));
+  if(additional.length){
+    const details=document.createElement('details');details.className='featured-work-more';
+    const summary=document.createElement('summary');summary.textContent=config.moreLabel;details.append(summary);
+    details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)details.append(createGallery(additional))});
+    host.append(details);
+  }
+  return host;
+}
 const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
@@ -487,7 +524,8 @@ function showView(view,{resetScroll=false}={}){
         const t=document.createElement('p');t.textContent=step.text;li.append(who,h,t);
         image.append(li);});
     }else if(project.images){
-      image=createGallery(project.images);
+      const featured=featuredProjects[project.title];
+      image=featured?createFeaturedGallery(project.images,featured):createGallery(project.images);
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }

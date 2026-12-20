@@ -350,3 +350,18 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 @media(min-width:651px){.content>h2.section-heading:after,.profile-bio h3.section-heading:after{width:min(100%,640px)}.group-heading{max-width:640px}}
 /* PCでは青いメニュー欄と本文のあいだを広めにとる */
 @media(min-width:1101px){.content{padding-left:40px}}
+
+/* Selected projects show representative pieces without opening a carousel. */
+.featured-work-gallery{margin:0 0 30px}
+.featured-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.featured-work-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.featured-work-figure{margin:0;min-width:0}
+.featured-work-figure a{display:block;position:relative}
+.featured-work-figure img{display:block;width:100%;height:auto;box-shadow:0 4px 16px rgba(30,45,70,.12)}
+.featured-work-figure a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.featured-work-figure a::after{content:'＋';position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fafbfef2;color:var(--ink);font-size:16px}
+.featured-work-figure figcaption{margin-top:.6em;font-size:12px;line-height:1.65;color:var(--muted)}
+.featured-work-more{margin-top:14px}
+.featured-work-more summary{width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-size:14px;color:var(--ink)}
+.featured-work-more .flyer-gallery{margin-top:9px}
+@media(max-width:650px){.featured-work-grid,.featured-work-grid-three{grid-template-columns:minmax(0,1fr);gap:17px}}
