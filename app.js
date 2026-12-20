@@ -379,7 +379,7 @@ projects.push(
    {src:'assets/sns-engawa.webp',caption:'大みそかの縁側',alt:'大みそかの夜、縁側でお茶を手に庭を眺める猫の後ろ姿'}],
   video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}},
  {title:'ウェディングフェアのチラシ｜MCP連携で制作',
-  description:'個人での取り組みとして、ClaudeをMCPで外部ツールと連携し、自分の過去の制作物を読み込ませたうえでチラシを制作しました。題材は架空のホテルのウェディングフェアで、ホテル名・住所・電話番号・QRコードはすべてサンプルです。',
+  description:'個人での取り組みとして、ClaudeをMCPで外部ツールと連携し、自分の過去の制作物を参考資料として渡し、AIにディレクションしながらチラシを制作しました。題材は架空のホテルのウェディングフェアで、ホテル名・住所・電話番号・QRコードはすべてサンプルです。',
   details:[],
   images:[{src:'assets/ai-wedding-flyer.webp',width:827,height:1169,caption:'架空のホテルのウェディングフェアのチラシ（作例）',alt:'森のチャペルで挙式する新郎新婦の写真を大きく使い、開催日、料理の試食・会場見学・個別相談の3つの内容、予約案内を配置したA4縦のチラシ'}]}
 );
