@@ -422,7 +422,6 @@ usb.tankyu=projects.push({
   title:'探究的な学びを充実させる授業づくり｜公開勉強会',
   description:'教員向けの「SKYMENU エキスパートTeacher スキルアップ公開勉強会」（2025年10月開催）。チラシとLINEで事前に告知し、開催後は、当日の内容を紹介する情報誌「学校とICT」のレポート誌面を制作しました。',
   details:[['ROLE','担当：告知チラシ、LINE配信画像、コミュニティサイト掲載用素材、当日のPowerPoint表紙、情報誌の誌面デザイン。']],
-  reference:{url:'https://www.sky-school-ict.net/class/front/vol2602_03/',label:'掲載先｜「学校とICT」のWebレポート'},
   images:[
    {src:'assets/tq-flyer-front.webp',width:1280,height:1811,caption:'告知チラシ｜表面',alt:'5つの授業エレメンツと開催情報を掲載した公開勉強会のチラシ表面'},
    {src:'assets/line-banner-3.webp',width:900,height:1229,caption:'LINE｜告知画像',alt:'「探究的な学びを充実させる授業づくり」のLINE告知画像'},
