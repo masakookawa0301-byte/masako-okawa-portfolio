@@ -380,13 +380,19 @@ projects.push(
   video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}}
 );
 usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案ツール「停電レス・救」", "description": "蓄電池販売企業エクソル（XSOL）のパンフレット制作に向けて市場調査を実施。蓄電池を新たに購入する人、パワーコンディショナーを買い替える人など、ユーザーごとに自分がどこに当てはまり、何をすればメリットを感じられるかがわかる図を展開するよう紙面を企画。最終の仕上げは別のデザイナーが担当しています。", "images": [{"src": "assets/xsol-resq-flowchart.webp", "width": 1994, "height": 1410, "caption": "お客様のニーズ別に最適な製品タイプを振り分けるフローチャート", "alt": "XSOLの蓄電池提案ツール「停電レス・救」より、お客様のニーズ別に太陽光発電・蓄電池の製品タイプA〜Dを振り分けるフローチャート"}], "details": []})-1;
-usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッケージデザイン',
-  description:'成安造形大学在学中に、コンペ「おいしい東北パッケージデザイン展2015」へ向けて制作したパッケージ。福島県の課題商品「旨さの極みきゅうり」をもとに、きゅうりの形に合わせてゆるやかにねじれる縦長の箱を、展開図から設計しました。商品名のロゴは筆で何度も書いて検討した手描き文字です。',
+usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッケージデザイン（入選）',
+  description:'成安造形大学在学中に制作し、「おいしい東北パッケージデザイン展2015」学生部門で入選したパッケージ。福島県のきゅうりの漬け物を題材にしています。漬け物の食べ方は人それぞれで、切ってお皿に盛る人もいれば、そのままかぶりつきたい人もいます。そこで、夏は外へ持ち出してかぶりつけて、家では食べる分だけ切って残りを箱ごと冷蔵庫で保存できる、色々な食べ方に応えるパッケージを考えました。形は少し曲がったきゅうりを思わせる、ゆるやかにねじれた縦長の箱です。商品名の「んめ〜」は現地の方言で「うまい」という意味で、地元の方に親しみを持ってもらえる名前にしました。ロゴは筆で何度も書いて検討した手描き文字です。',
   details:[],
-  images:[{src:'assets/student-cucumber-photo.webp',width:1132,height:1698,caption:'完成したパッケージ',alt:'緑のグラデーションにきゅうりの粒を描いた、ねじれた縦長の箱。手描きの「福島の んめ〜きゅうり」のロゴ入り'},
+  images:[{src:'assets/student-cucumber-catalog.webp',width:1090,height:1056,caption:'作品集に掲載された入選作品',alt:'緑のグラデーションにきゅうりの粒を描いた、ねじれた縦長の箱3本。手描きの「福島の んめ〜きゅうり」のロゴ入り'},
+   {src:'assets/student-cucumber-photo.webp',width:1132,height:1472,caption:'手に持ったところ',alt:'ねじれた縦長のきゅうりのパッケージを手に持った写真'},
    {src:'assets/student-cucumber-net.webp',width:1132,height:1601,caption:'展開図',alt:'ねじれた形に組み上がるパッケージの展開図。「旨さのきわみ 夏秋きゅうり」のコピー入り'},
    {src:'assets/student-cucumber-logo.webp',width:1600,height:1425,caption:'ロゴの手描き検討',alt:'筆で何度も書いた「んめ〜」「きゅうり」の文字の検討'}]})-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4],student:[usb.cucumber]};
+usb.otsu=projects.push({title:'広報おおつ｜表紙デザイン（8月1日号採用）',
+  description:'大津市の広報誌「広報おおつ」の表紙デザイン。2013年8月1日号のテーマは「行政改革」。行政改革をイメージできる言葉として money・life・people・result の4つを選び、円グラフや庁舎、人のアイコンで「OTSU」の文字に組み立てました。複数案を作り、この案が採用されています。2013年1月1日号は特集「認知症 SMILE 大津」に合わせ、ハートの中に笑顔の家族を描いています。',
+  details:[],
+  images:[{src:'assets/student-otsu-0801.webp',width:1132,height:1599,caption:'2013年8月1日号',alt:'広報おおつ2013年8月1日号の表紙。円グラフや庁舎、人のアイコンでOTSUの文字を組み立てたデザイン'},
+   {src:'assets/student-otsu-0101.webp',width:1132,height:1602,caption:'2013年1月1日号',alt:'広報おおつ2013年1月1日号の表紙。ピンクのハートの中に笑顔の家族のイラスト'}]})-1;
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4],student:[usb.cucumber,usb.otsu]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
