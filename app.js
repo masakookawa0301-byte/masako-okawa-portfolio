@@ -366,13 +366,7 @@ projects.push(
  {title:'キャラクター画像の制作ライン｜個人での取り組み',
   description:'仕事とは別に、個人で運用しているXのアカウントで、自分で手描きしたオリジナルキャラクターをもとに、AIエージェント2つの分業による投稿画像の制作ラインを作っています。Claudeが作者の分身として投稿案・依頼書の作成と合否の判定を行い、Codexが見本画像をもとに描く仕組みです。作者の判断を「不合格の目安」として文章にしてAIに引き継ぎ、文章ではなく見本の画像で指示することで絵柄を安定させました。2026年11月〜2027年1月前半で約115枚の投稿画像を制作。生成AIを使ったショート動画の制作にも取り組んでいます。',
   details:[],
-  images:[{src:'assets/ai-sns.webp',width:1600,height:860,caption:'AIエージェント2つで回す制作ラインの流れ（図はイメージ）',alt:'Claudeが投稿案・依頼書・判定を、Codexが画像生成を担い、作者が確認して投稿する6段階の流れを示す図'},
-   {src:'assets/sns-yuzuyu.webp',width:1200,height:1200,caption:'ゆず湯（淡い水彩）',alt:'ゆず湯につかる猫のキャラクターの水彩風イラスト'},
-   {src:'assets/sns-jizo.webp',width:1200,height:1200,caption:'雪のお地蔵さん（墨絵）',alt:'雪の中でお地蔵さんと並んで手を合わせる猫のキャラクターの墨絵風イラスト'},
-   {src:'assets/sns-daikon.webp',width:1200,height:1200,caption:'大根でよろける（一枚絵）',alt:'八百屋の前で大きな大根を抱えてよろける猫のキャラクター'},
-   {src:'assets/sns-nirei.webp',width:1200,height:768,caption:'図解「二礼二拍手一礼」（文字はコードで合成）',alt:'猫のキャラクターが二礼二拍手一礼の作法を5コマで示す図解'},
-   {src:'assets/sns-manju.webp',width:800,height:1200,caption:'4コマ「最後のお饅頭」',alt:'最後のお饅頭を誰かと分けようとして結局食べてしまう猫の4コマ漫画'},
-   {src:'assets/sns-engawa.webp',width:1200,height:1200,caption:'大みそかの縁側（淡い水彩）',alt:'大みそかの夜、縁側でお茶を手に庭を眺める猫の後ろ姿'}],
+  images:[{src:'assets/ai-sns.webp',width:1600,height:1060,caption:'AIエージェント2つで回す制作ラインの流れ（図はイメージ）',alt:'Claudeが投稿案・依頼書・判定を、Codexが画像生成を担い、作者が確認して投稿する6段階の流れを、見本画像・生成した画像・投稿画像の例とともに示す図'}],
   video:{src:'assets/ai-sns-video.mp4',poster:'assets/ai-sns-video-poster.webp',width:854,height:480,caption:'生成AIで制作したショート動画',label:'生成AIで制作したショート動画。猫のキャラクターが煩悩を天ぷらにして揚げる物語'}}
 );
 usb.xsol=projects.push({"title": "XSOL（エクソル）｜蓄電池導入提案ツール「停電レス・救」", "description": "蓄電池販売企業エクソル（XSOL）のパンフレット制作に向けて市場調査を実施。蓄電池を新たに購入する人、パワーコンディショナーを買い替える人など、ユーザーごとに自分がどこに当てはまり、何をすればメリットを感じられるかがわかる図を展開するよう紙面を企画。最終の仕上げは別のデザイナーが担当しています。", "images": [{"src": "assets/xsol-resq-flowchart.webp", "width": 1994, "height": 1410, "caption": "お客様のニーズ別に最適な製品タイプを振り分けるフローチャート", "alt": "XSOLの蓄電池提案ツール「停電レス・救」より、お客様のニーズ別に太陽光発電・蓄電池の製品タイプA〜Dを振り分けるフローチャート"}], "details": []})-1;
