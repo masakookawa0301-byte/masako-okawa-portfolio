@@ -499,7 +499,7 @@ function createFeaturedGallery(items,config){
 }
 usb.anniversary=projects.push({
   title:'エクジット｜10周年記念ロゴ',
-  description:'エクジットの10周年を記念したロゴデザイン。',
+  description:'2016年制作。エクジット株式会社の設立10周年を記念したロゴデザイン。',
   details:[],
   images:[{src:'assets/exit-10th-anniversary.png',width:160,height:178,caption:'10周年記念ロゴ',alt:'赤と金で10th Anniversaryを表現したエクジットの10周年記念ロゴ'}]
 })-1;
