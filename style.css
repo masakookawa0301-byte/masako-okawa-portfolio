@@ -322,3 +322,5 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
  .sidebar nav .menu-link:hover,.sidebar nav .menu-link[aria-pressed="true"],.sidebar.is-compact nav .menu-link:hover,.sidebar.is-compact nav .menu-link[aria-pressed="true"]{opacity:1}
 }
 
+
+.project-video video{display:block;width:100%;max-width:600px;height:auto;background:#111;box-shadow:0 4px 16px rgba(30,45,70,.12)}
