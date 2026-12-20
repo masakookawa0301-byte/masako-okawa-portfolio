@@ -387,8 +387,8 @@ usb.cucumber=projects.push({title:'福島の「んめ〜きゅうり」｜パッ
    {src:'assets/student-cucumber-photo.webp',width:1132,height:1472,caption:'手に持ったところ',alt:'ねじれた縦長のきゅうりのパッケージを手に持った写真'},
    {src:'assets/student-cucumber-net.webp',width:1132,height:1601,caption:'展開図',alt:'ねじれた形に組み上がるパッケージの展開図。「旨さのきわみ 夏秋きゅうり」のコピー入り'},
    {src:'assets/student-cucumber-logo.webp',width:1600,height:1425,caption:'ロゴの手描き検討',alt:'筆で何度も書いた「んめ〜」「きゅうり」の文字の検討'}]})-1;
-usb.otsu=projects.push({title:'広報おおつ｜表紙デザイン',
-  description:'大津市の広報誌「広報おおつ」の表紙デザイン。2013年8月1日号は特集「自律的・継続的な都市経営を目指して」を、円グラフや建物、人のアイコンで「OTSU」の文字に組み立てて表現しました。2013年1月1日号は特集「認知症 SMILE 大津」に合わせ、ハートの中に笑顔の家族を描いています。',
+usb.otsu=projects.push({title:'広報おおつ｜表紙デザイン（8月1日号採用）',
+  description:'大津市の広報誌「広報おおつ」の表紙デザイン。2013年8月1日号のテーマは「行政改革」。行政改革をイメージできる言葉として money・life・people・result の4つを選び、円グラフや庁舎、人のアイコンで「OTSU」の文字に組み立てました。複数案を作り、この案が採用されています。2013年1月1日号は特集「認知症 SMILE 大津」に合わせ、ハートの中に笑顔の家族を描いています。',
   details:[],
   images:[{src:'assets/student-otsu-0801.webp',width:1132,height:1599,caption:'2013年8月1日号',alt:'広報おおつ2013年8月1日号の表紙。円グラフや庁舎、人のアイコンでOTSUの文字を組み立てたデザイン'},
    {src:'assets/student-otsu-0101.webp',width:1132,height:1602,caption:'2013年1月1日号',alt:'広報おおつ2013年1月1日号の表紙。ピンクのハートの中に笑顔の家族のイラスト'}]})-1;
