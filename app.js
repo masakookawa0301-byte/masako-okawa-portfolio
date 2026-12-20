@@ -392,7 +392,16 @@ usb.otsu=projects.push({title:'広報おおつ｜表紙デザイン（8月1日�
   details:[],
   images:[{src:'assets/student-otsu-0801.webp',width:1132,height:1599,caption:'2013年8月1日号',alt:'広報おおつ2013年8月1日号の表紙。円グラフや庁舎、人のアイコンでOTSUの文字を組み立てたデザイン'},
    {src:'assets/student-otsu-0101.webp',width:1132,height:1602,caption:'2013年1月1日号',alt:'広報おおつ2013年1月1日号の表紙。ピンクのハートの中に笑顔の家族のイラスト'}]})-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4],student:[usb.cucumber,usb.otsu]};
+usb.phiten=projects.push({title:'ファイテン「足王」｜広告ポスター（広告賞応募作）',
+  description:'2013年秋に発売されたランニングソックス「足王（ソッキング）」の宣伝広告。京都広告賞の課題として制作し、応募しました。ソックス界の王様である「足王」と、百獣の王であるライオンという二つの王様を組み合わせ、「ライオンが強いのは実はソッキングをはいているからかも。」というコピーを添えています。ライオンはペンで描いたイラストです。',
+  details:[],
+  images:[{src:'assets/student-phiten.webp',width:1600,height:1131,caption:'広告ポスター',alt:'赤地に、水色の靴下をはいたライオンのペン画。「百獣王（ライオンキング）×足王（ソッキング）」の縦書きコピーとphitenのロゴ'}]})-1;
+usb.water=projects.push({title:'Water For Life｜水滴と花のタイポグラフィ',
+  description:'「水」の一文字を、水滴や花で表現したポスターのシリーズ。1枚目は、「水」と印刷した紙の上にアクリル板をのせ、きれいな水と濁った水をスポイトで垂らして文字を形づくりました。シリーズとして、花と葉で「水」を表現した2枚目へ展開しています。',
+  details:[],
+  images:[{src:'assets/student-water-drop.webp',width:1132,height:1597,caption:'水滴で描いた「水」',alt:'青いグラデーションの上に、透明な水滴を並べて「水」の字を形づくったポスター'},
+   {src:'assets/student-water-flower.webp',width:1132,height:1599,caption:'花で描いた「水」（シリーズ展開）',alt:'黒い地面の上に、色とりどりの花と葉を並べて「水」の字を形づくったポスター'}]})-1;
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
