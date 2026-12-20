@@ -348,3 +348,5 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 @media(min-width:651px){.phrase{word-break:keep-all;overflow-wrap:anywhere}#content{line-break:strict}#content p,#content li,#content figcaption{text-wrap:pretty}#content h1,#content h2,#content h3,#content h4{text-wrap:balance}}
 /* PCでは見出しの線を本文の幅（640px）にそろえる */
 @media(min-width:651px){.content>h2.section-heading:after,.profile-bio h3.section-heading:after{width:min(100%,640px)}.group-heading{max-width:640px}}
+/* PCでは青いメニュー欄と本文のあいだを広めにとる */
+@media(min-width:1101px){.content{padding-left:40px}}
