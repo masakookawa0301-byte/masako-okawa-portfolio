@@ -397,3 +397,13 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .anniversary-logo-project .flyer-main a{display:grid;place-items:center;background:#fff;padding:28px}
 .anniversary-logo-project .flyer-main img{width:min(100%,160px);height:auto;box-shadow:none}
 @media(max-width:650px){.popy-archive-grid{grid-template-columns:1fr}}
+
+.cross-media-section{margin:56px 0 68px}
+.cross-media-section>.group-heading{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #dce4f0;font-family:var(--sans);font-size:clamp(20px,2.6vw,27px);font-weight:700;color:var(--ink);max-width:640px}
+.cross-media-section>.group-lead{max-width:640px;margin:0 0 35px;color:var(--muted);font-size:15px;line-height:1.9}
+
+.tq-inline-more{margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+@media(max-width:650px){.tq-inline-more{grid-template-columns:minmax(0,1fr);margin-top:17px}}
+
+.featured-work-figure a[data-format="pdf"]::after{content:'PDF';width:auto;height:26px;padding:0 8px;border-radius:4px;font:700 11px/1 var(--sans)}
+.project-pdf-links{padding:0;margin:0 0 12px;list-style:none;display:grid;gap:6px;font-size:14px}

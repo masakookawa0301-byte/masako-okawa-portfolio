@@ -343,7 +343,7 @@ usb.logo=projects.push({"title": "クチュール クレオ｜ロゴ", "descript
 projects[usb.line].details=projects[1].details;projects[1].details=[];
 projects[1].images.unshift(...[{"src": "assets/line-flyer-scan-2.webp", "width": 1124, "height": 1600, "caption": "授業づくりに役立つ情報が満載", "alt": "SKYMENU Cloud LINE公式アカウントを案内するチラシ：授業づくりに役立つ情報が満載（2）"}, {"src": "assets/line-flyer-scan-4.webp", "width": 1123, "height": 1600, "caption": "友だち登録の案内", "alt": "SKYMENU Cloud LINE公式アカウントを案内するチラシ：友だち登録の案内"}]);
 {const d=projects.find(p=>p.title==='ダイイチ｜婦人服ブランドのリーフレット');d.images.push(...[{"src": "assets/daiichi-scan-1.webp", "width": 2200, "height": 1415, "caption": "別のリーフレット（1）", "alt": "ダイイチ 婦人服ブランドの別のリーフレット（1）"}, {"src": "assets/daiichi-scan-2.webp", "width": 2200, "height": 1425, "caption": "別のリーフレット（2）", "alt": "ダイイチ 婦人服ブランドの別のリーフレット（2）"}]);d.description=d.description.replace('高級婦人服の3ブランドを紹介するリーフレット。','高級婦人服の3ブランドを紹介するリーフレット（2点掲載）。');}
-usb.hapyo=projects.push({"title": "「2学期の発表ノート教材」｜誌面・LINE・Webの3媒体展開", "description": "教員向けコミュニティサイトで公開した2学期向けの［発表ノート］教材を、情報誌「学校とICT」・LINE・コミュニティサイトの3媒体で紹介しました。元教員の企画担当者と相談しながら、教材の内容や見せ方を改善して掲載しています。", "details": [], "images": [{"src": "assets/ict-05.webp", "width": 2600, "height": 1851, "caption": "情報誌「学校とICT」の誌面（34-35ページ）", "alt": "情報誌「学校とICT」に掲載した2学期の発表ノート教材の見開き（34-35ページ）"}, {"src": "assets/ict-05-p2.webp", "width": 2600, "height": 1852, "caption": "情報誌「学校とICT」の誌面（36-37ページ）", "alt": "情報誌「学校とICT」に掲載した2学期の発表ノート教材の見開き（36-37ページ）"}, {"src": "assets/line-banner-5.webp", "width": 900, "height": 1234, "caption": "LINE公式アカウントの配信画像", "alt": "LINE公式アカウントで配信した2学期の発表ノート教材の画像"}, {"src": "assets/hapyo-web.webp", "previewSrc": "assets/hapyo-web-preview.webp", "previewWidth": 800, "previewHeight": 1520, "width": 800, "height": 6880, "caption": "コミュニティサイトの記事ページ", "alt": "SKYMENU Teacher's Community Siteに掲載した2学期の発表ノート教材の記事ページ全体"}], "showDetails": true})-1;
+usb.hapyo=projects.push({"title": "「2学期の発表ノート教材」", "description": "教員向けコミュニティサイトで公開した2学期向けの［発表ノート］教材を、情報誌「学校とICT」とLINEで紹介し、コミュニティサイトの教材ページへ案内しました。元教員の企画担当者と相談しながら、教材の内容や見せ方を改善して掲載しています。", "details": [], "images": [{"src": "assets/ict-05.webp", "width": 2600, "height": 1851, "caption": "情報誌「学校とICT」の誌面（34-35ページ）", "alt": "情報誌「学校とICT」に掲載した2学期の発表ノート教材の見開き（34-35ページ）"}, {"src": "assets/ict-05-p2.webp", "width": 2600, "height": 1852, "caption": "情報誌「学校とICT」の誌面（36-37ページ）", "alt": "情報誌「学校とICT」に掲載した2学期の発表ノート教材の見開き（36-37ページ）"}, {"src": "assets/line-banner-5.webp", "width": 900, "height": 1234, "caption": "LINE公式アカウントの配信画像", "alt": "LINE公式アカウントで配信した2学期の発表ノート教材の画像"}, {"src": "assets/hapyo-web.webp", "previewSrc": "assets/hapyo-web-preview.webp", "previewWidth": 800, "previewHeight": 1520, "width": 800, "height": 6880, "caption": "コミュニティサイトの記事ページ", "alt": "SKYMENU Teacher's Community Siteに掲載した2学期の発表ノート教材の記事ページ全体"}], "showDetails": true})-1;
 {const lp=projects[usb.line];projects[usb.hapyo].details=lp.details.filter(d=>d[0]!=='IMPROVEMENT');lp.details=lp.details.filter(d=>d[0]==='IMPROVEMENT');}
 projects[usb.line].details.push(["COMMUNITY","先生方がコミュニティサイトに投稿した発表ノート教材を前面に出し、実際の事例が見られることを見出しで伝えました。見直し後、クリック数が増加しました。"]);
 projects[1].details.push(['FLYER RESULT','紙媒体からの登録施策として、1枚あたり平均約200人の友だち登録に貢献しました。']);
@@ -414,7 +414,27 @@ usb.grad=projects.push({title:'卒業制作｜展示パネルと展示計画',
   details:[['PANEL','「Brand equity」のパネルでは、D・A・アーカーの似顔絵と番号付きの短い解説を組み合わせ、ブランド・エクイティの4要素を整理しました。']],
   images:[{src:'assets/student-grad-original-wall-plan.webp',width:2048,height:1228,caption:'展示計画案｜当時の図面をもとに整理',alt:'幅5520mmの壁面に広告、IT、マーケティングの3テーマの展示物を配置した計画案。パネル寸法、間隔、掲出高さと、人の身長との比較を記載。破線は未完成・配置予定の枠。'},
    {src:'assets/student-grad-brand-equity.webp',width:1486,height:1048,caption:'展示パネル「Brand equity」',alt:'黄緑の地に、眼鏡をかけた男性の似顔絵と、ブランド・エクイティの4つの要素を番号つきで説明したパネル'}]})-1;
+usb.tankyu=projects.push({
+  title:'探究的な学びを充実させる授業づくり｜公開勉強会',
+  description:'教員向けの「SKYMENU エキスパートTeacher スキルアップ公開勉強会」（2025年10月開催）。チラシとLINEで事前に告知し、開催後は、当日の内容を紹介する情報誌「学校とICT」のレポート誌面を制作しました。',
+  details:[['ROLE','担当：告知チラシ、LINE配信画像、コミュニティサイト掲載用素材、当日のPowerPoint表紙、情報誌の誌面デザイン。']],
+  pdfs:[
+   {url:'assets/tq-workshop-flyer.pdf',label:'告知チラシを読む（PDF・表裏2ページ）'},
+   {url:'assets/tq-workshop-report.pdf',label:'開催レポートの誌面を読む（PDF・全4見開き）'}
+  ],
+  reference:{url:'https://www.sky-school-ict.net/class/front/vol2602_03/',label:'掲載先｜「学校とICT」のWebレポート'},
+  images:[
+   {src:'assets/tq-flyer-front.webp',pdfUrl:'assets/tq-workshop-flyer.pdf#page=1',width:1280,height:1811,caption:'告知チラシ｜表面',alt:'5つの授業エレメンツと開催情報を掲載した公開勉強会のチラシ表面'},
+   {src:'assets/line-banner-3.webp',width:900,height:1229,caption:'LINE｜告知画像',alt:'「探究的な学びを充実させる授業づくり」のLINE告知画像'},
+   {src:'assets/tq-flyer-back.webp',pdfUrl:'assets/tq-workshop-flyer.pdf#page=2',width:1280,height:1811,caption:'告知チラシ｜裏面・プログラム',alt:'勉強会の当日プログラムを掲載した告知チラシの裏面'},
+   {src:'assets/tq-report-spread.webp',pdfUrl:'assets/tq-workshop-report.pdf',width:1850,height:1317,caption:'情報誌「学校とICT」｜開催レポート',alt:'「探究的な学びを充実させる授業づくり」の勉強会を紹介する「学校とICT」の見開き'}
+  ]
+})-1;
 const featuredProjects={
+  '探究的な学びを充実させる授業づくり｜公開勉強会':{
+    items:[['assets/tq-flyer-front.webp','告知チラシ｜表面'],['assets/line-banner-3.webp','LINE｜配信画像']],
+    inlineMore:true
+  },
   'ダイイチ｜婦人服ブランドのリーフレット':{
     pairs:[
       ['リーフレット A','assets/portfolio-daiichi-1.webp','assets/portfolio-daiichi-2.webp'],
@@ -456,12 +476,13 @@ function createPairedPreviews(items,pairs){
 }
 function makeCoverFigure(item,label){
   const figure=document.createElement('figure');figure.className='featured-work-figure';
-  const link=document.createElement('a');link.href=item.src;
-  link.setAttribute('aria-label',label+'を拡大表示');
+  const link=document.createElement('a');link.href=item.pdfUrl||item.src;
+  link.setAttribute('aria-label',label+(item.pdfUrl?'のPDFを開く（別タブ）':'を拡大表示'));
+  if(item.pdfUrl){link.target='_blank';link.rel='noopener noreferrer';link.dataset.format='pdf';}
   const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
   img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;
   img.loading='lazy';img.decoding='async';
-  link.addEventListener('click',e=>{e.preventDefault();openImage(link.href,img.alt,label)});
+  if(!item.pdfUrl)link.addEventListener('click',e=>{e.preventDefault();openImage(link.href,img.alt,label)});
   const caption=document.createElement('figcaption');caption.textContent=label;
   link.append(img);figure.append(link,caption);return figure;
 }
@@ -478,6 +499,11 @@ function createFeaturedGallery(items,config){
   if(!featured.size)return createGallery(items);
   host.append(grid);
   const additional=items.filter(item=>!featured.has(item.src));
+  if(additional.length&&config.inlineMore){
+    const more=document.createElement('div');more.className='featured-work-grid tq-inline-more';
+    more.append(...additional.map(item=>makeCoverFigure(item,item.caption)));
+    host.append(more);return host;
+  }
   if(additional.length){
     const details=document.createElement('details');details.className='featured-work-more';
     const summary=document.createElement('summary');summary.textContent=config.moreLabel;details.append(summary);
@@ -504,7 +530,7 @@ usb.anniversary=projects.push({
   details:[],
   images:[{src:'assets/exit-10th-anniversary.png',width:160,height:178,caption:'10周年記念ロゴ',alt:'赤と金で10th Anniversaryを表現したエクジットの10周年記念ロゴ'}]
 })-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,usb.hapyo,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
+const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,{heading:"他媒体との連携",cross:true},usb.hapyo,usb.tankyu,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
@@ -569,7 +595,14 @@ function showView(view,{resetScroll=false}={}){
   }
   if(view==='profile'){content.append(profile.content.cloneNode(true));mountWorkLoop();return;}
   const heading=document.createElement('h2');heading.className='section-heading';heading.dataset.kicker={design:'GRAPHIC DESIGN',illustration:'ILLUSTRATION & DIRECTION',research:'RESEARCH & INSIGHT',ai:'AI & WORKFLOW',student:'EXTRA'}[view];const headingText=document.createElement('span');headingText.textContent={design:'Design',illustration:'Illustration',research:'Research',ai:'AI',student:'学生時代の制作'}[view];heading.append(headingText);content.append(heading);
+  let crossSection;
   panels[view].forEach(index=>{
+    if(typeof index==='object'&&index.cross){
+      crossSection=document.createElement('section');crossSection.className='cross-media-section';crossSection.setAttribute('aria-labelledby','cross-media-heading');
+      const h=document.createElement('h3');h.id='cross-media-heading';h.className='group-heading';h.textContent=index.heading;
+      const intro=document.createElement('p');intro.className='group-lead';intro.textContent='教材紹介と公開勉強会。紙とデジタルを使い分け、届けたい情報に合わせて見せ方を変えた2つの事例です。';
+      crossSection.append(h,intro);content.append(crossSection);return;
+    }
     if(typeof index==='object'){const gh=document.createElement('h3');gh.className='group-heading';gh.textContent=index.heading;content.append(gh);if(index.lead){const gl=document.createElement('p');gl.className='group-lead';gl.textContent=index.lead;content.append(gl);}return;}
     const project=projects[index];const article=document.createElement('article');article.className=index===usb.anniversary?'project anniversary-logo-project':'project';
     let image;
@@ -590,11 +623,26 @@ function showView(view,{resetScroll=false}={}){
     const description=document.createElement('p');description.textContent=project.description;
     const detailParagraphs=project.details.map(([,value])=>{const paragraph=document.createElement('p');paragraph.textContent=value;return paragraph});
     article.append(title,description,...detailParagraphs,image);
+    if(project.pdfs){
+      const files=document.createElement('ul');files.className='project-pdf-links';
+      for(const pdf of project.pdfs){
+        const row=document.createElement('li');
+        const link=document.createElement('a');link.href=pdf.url;link.textContent=pdf.label;
+        link.target='_blank';link.rel='noopener noreferrer';row.append(link);files.append(row);
+      }
+      article.insertBefore(files,image);
+    }
+    if(project.reference){
+      const link=document.createElement('a');link.href=project.reference.url;link.textContent=project.reference.label;
+      link.target='_blank';link.rel='noopener noreferrer';
+      const row=document.createElement('p');row.append(link);article.insertBefore(row,image);
+    }
     if(project.samples){const grid=document.createElement('div');grid.className='sample-grid';const label=document.createElement('p');label.className='sample-label';label.textContent='制作した投稿画像';
       project.samples.forEach(item=>{const f=document.createElement('figure');const a=document.createElement('a');a.href=item.src;a.setAttribute('aria-label',item.caption+'を拡大表示');const im=document.createElement('img');im.src=item.src;im.alt=item.alt;im.width=800;im.height=800;im.loading='lazy';a.append(im);a.addEventListener('click',e=>{e.preventDefault();openImage(a.href,im.alt,item.caption)});const c=document.createElement('figcaption');c.textContent=item.caption;f.append(a,c);grid.append(f)});
       article.append(label,grid);}
     if(project.video){const vf=document.createElement('figure');vf.className='flyer-main project-video';const video=document.createElement('video');video.src=project.video.src;video.poster=project.video.poster;video.width=project.video.width;video.height=project.video.height;video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',project.video.label);const vc=document.createElement('figcaption');vc.textContent=project.video.caption;vf.append(video,vc);article.append(vf);}
-    content.append(article);
+    const target=crossSection&&(index===usb.hapyo||index===usb.tankyu)?crossSection:content;
+    target.append(article);
   });
   revealWorks();
 }
