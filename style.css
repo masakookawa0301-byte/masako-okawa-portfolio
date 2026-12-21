@@ -447,3 +447,12 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 @media(max-width:650px){
  .sidebar h1{transition:none}
 }
+
+/* iOS Safari tints its top bar from a full-width sticky header's own background.
+   Make the mobile band span the screen and carry the blue itself. */
+@media(max-width:650px){
+ .sidebar{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;background-color:#55aeea;background-image:linear-gradient(135deg,#8ddcf7 0%,#4ea9ea 55%,#2f68d8 100%)}
+ .sidebar:before{left:0;right:0}
+ .sidebar .contact-button,.sidebar.is-compact .contact-button{right:24px}
+ .sidebar nav,.sidebar.is-compact nav{left:0;right:0}
+}
