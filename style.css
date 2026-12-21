@@ -418,3 +418,19 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
  #image-viewer.viewer-workshop-pair .viewer-pair-content{width:min(100%,430px)}
  #image-viewer.viewer-workshop-pair .viewer-close{right:max(16px,env(safe-area-inset-right))}
 }
+
+/* Keep the gallery frame steady while switching images, and show two-image works side by side. */
+.flyer-stage{display:flex;align-items:flex-start}
+.flyer-view-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:10px 16px;border:1px solid #c9d6ef;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.flyer-view-all:after{content:'↗';font-size:14px}
+.flyer-view-all:hover{border-color:var(--ink)}
+.flyer-view-all:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.flyer-pair-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:600px}
+.flyer-pair-gallery.is-portrait-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.flyer-pair-item{margin:0;min-width:0}
+.flyer-pair-item a{display:block;position:relative;cursor:zoom-in}
+.flyer-pair-item a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.flyer-pair-item a:after{content:'＋';position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fafbfef2;color:var(--ink);font-size:16px;box-shadow:0 2px 12px #1e2d7014}
+.flyer-pair-item img{display:block;width:100%;height:auto;box-shadow:0 4px 16px rgba(30,45,70,.12)}
+.flyer-pair-item figcaption{margin-top:10px;font-size:12px;line-height:1.7;color:var(--muted)}
+@media(max-width:650px){.flyer-pair-item figcaption{font-size:11px}}
