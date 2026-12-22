@@ -52,7 +52,7 @@ function createGallery(items,title='',allLabel=''){
   const thumbnails=document.createElement('div');thumbnails.className='flyer-thumbnails';thumbnails.setAttribute('role','group');thumbnails.setAttribute('aria-label','表示する作品画像を選ぶ');
   const buttons=items.map((item,index)=>{
     const button=document.createElement('button');button.type='button';button.className='flyer-thumbnail';button.setAttribute('aria-label',item.caption+'を表示');
-    const thumbnail=document.createElement('img');thumbnail.src=item.previewSrc||item.src;thumbnail.alt='';thumbnail.width=item.previewWidth||item.width||1132;thumbnail.height=item.previewHeight||item.height||1600;thumbnail.loading='lazy';button.append(thumbnail);
+    const thumbnail=document.createElement('img');thumbnail.src=item.thumbSrc||item.previewSrc||item.src;thumbnail.alt='';thumbnail.width=item.previewWidth||item.width||1132;thumbnail.height=item.previewHeight||item.height||1600;thumbnail.loading='lazy';button.append(thumbnail);
     button.addEventListener('click',()=>{select(index);button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})});
     thumbnails.append(button);return button;
   });
@@ -371,9 +371,12 @@ for(const [id,count] of [['04',4],['01',4],['06',4],['07',4],['08',3]]){
   item.pages=[item];
   for(let n=2;n<=count;n++)item.pages.push({...item,pages:undefined,src:'assets/ict-'+id+'-p'+n+'.webp',caption:item.caption.replace('（見開き）','（'+n+'見開き目）'),alt:item.alt+'（'+n+'見開き目）'});
 }
+// 一覧の小さい画像は軽い縮小版を使う（原寸を9枚同時に読むとスマホで重いため）。
+for(const item of projects[0].images)item.thumbSrc=item.src.replace('assets/','assets/thumb/');
+projects[0].phraseTitle=true;
 projects[0].allLabel='全記事・全ページを並べて見る';
-projects[0].title='「学校とICT」｜教育関係者向け情報誌';
-projects[0].description='全国の教育委員会・学校に無料で届ける、ICT活用教育の情報誌（偶数月発行）。文部科学省への取材記事や有識者インタビュー、全国の学校の実践事例などを掲載しています。レイアウト〜印刷までの進行管理を担当しました。';
+projects[0].title='ユーザーと製品をつなぐ、情報誌のデザイン';
+projects[0].description='授業での教材配布や、児童・生徒の考えの共有を支援する学習支援ソフトウェア「SKYMENUシリーズ」。教員や教育委員会に向けて、その活用事例や新機能を紹介する情報誌「学校とICT」をチームで制作しました。ライターと原稿をもとに、どの情報を先に伝えるか、写真や図で何を補うかを話し合い、改善案を誌面構成に反映しました。新機能紹介では、操作画面と図解を組み合わせ、先生が授業で使う場面と操作の流れをイメージできるようにしました。';
 projects[0].details=[['TEAM','ライターを含む約7名の制作チームで、取材記事の執筆から校正、進行管理までを分担しています。']];
 const usb={};
 usb.line=projects.push({"title": "SKYMENU Cloud LINE公式アカウント｜配信画像・バナー", "description": "SKYMENU CloudのLINE公式アカウントで教員向けに配信した画像。オンラインセミナーや勉強会の告知、実践事例、発表ノート教材、活用術の紹介などです。", "images": [{"src": "assets/line-community-before-after.webp", "clicks": "約240件 → 300件以上", "width": 1660, "height": 890, "caption": "発表ノート教材の活用事例告知（左：改善前／右：改善後）", "alt": "LINEの活用事例告知の比較。改善前は活用事例の紹介、改善後は先生方が投稿した発表ノート教材の具体例を掲載"}, {"src": "assets/line-before-after.webp", "clicks": "従来の目安 約120〜140件 → 248件", "width": 1660, "height": 1290, "caption": "オンラインセミナー告知の改善（左：改善前／右：改善後）", "alt": "LINEのオンラインセミナー告知画像の改善前と改善後の比較。改善後は体験できる内容に加え、無料・途中入退室OKなどの参加条件を示している"}, {"src": "assets/line-banner-3.webp", "width": 900, "height": 1229, "caption": "オンライン勉強会「探究的な学びを充実させる授業づくり」", "alt": "LINE公式アカウントの配信画像：オンライン勉強会「探究的な学びを充実させる授業づくり」"}, {"src": "assets/line-msg-07.webp", "width": 900, "height": 918, "caption": "校内研修 投稿大公開", "alt": "LINE公式アカウントの配信画像：校内研修 投稿大公開"}, {"src": "assets/line-msg-05.webp", "width": 900, "height": 1520, "caption": "コミュニティサイト「マイ活用」の紹介", "alt": "LINE公式アカウントの配信画像：コミュニティサイト「マイ活用」の紹介"}, {"src": "assets/line-banner-1.webp", "width": 900, "height": 900, "caption": "実践事例の紹介（千葉県松戸市立上本郷第二小学校）", "alt": "LINE公式アカウントの配信画像：実践事例の紹介（千葉県松戸市立上本郷第二小学校）"}, {"src": "assets/line-msg-02.webp", "width": 900, "height": 1326, "caption": "EDIX東京 校務用スマートフォン整備の相談案内", "alt": "LINE公式アカウントの配信画像：EDIX東京 校務用スマートフォン整備の相談案内"}], "details": []})-1;
@@ -671,7 +674,7 @@ function showView(view,{resetScroll=false}={}){
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }
-    const title=document.createElement('h3');title.textContent=project.title;
+    const title=document.createElement('h3');title.textContent=project.title;if(project.phraseTitle)title.className='phrase-title';
     const description=document.createElement('p');description.textContent=project.description;
     const detailParagraphs=project.details.map(([,value])=>{const paragraph=document.createElement('p');paragraph.textContent=value;return paragraph});
     article.append(title,description,...detailParagraphs,image);
