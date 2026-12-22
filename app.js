@@ -599,8 +599,13 @@ function revealWorks(){
   content.querySelectorAll('.project').forEach(article=>{article.classList.add('will-reveal');workObserver.observe(article)});
 }
 motionPreference.addEventListener('change',()=>{workObserver?.disconnect();content.querySelectorAll('.will-reveal').forEach(article=>article.classList.remove('will-reveal'));});
-const introSelection=[0,usb.interview,usb.pamph,1,usb.hapyo,usb.style,usb.flyers,9,3,19,5,14,15,10,11,7,4,6];
-for(let i=introSelection.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[introSelection[i],introSelection[j]]=[introSelection[j],introSelection[i]];}
+// トップを流れる作品：[作品番号, 画像名]。同じ作品の画像が隣り合わないよう、2点ある作品は段を分ける。
+// 表示には assets/loop/ の縮小画像（同じファイル名）を使うので、追加するときは縮小画像も用意する。
+const introRows=[
+ [[0,'ict-04'],[usb.interview,'column-1'],[usb.pamph,'skymenu-pro-cover'],[1,'line-flyer-scan-2'],[usb.hapyo,'line-banner-5'],[usb.style,'sky-style-cover-1'],[usb.flyers,'sky-seminar-flyer'],[3,'popy-5-2019-04'],[5,'union-calendar-1'],[7,'kuraudia-11'],[8,'kldnews-flower-dress'],[11,'portfolio-daiichi-1'],[13,'portfolio-welfare-1'],[14,'portfolio-osaka-3'],[15,'portfolio-nakamura-1'],[17,'portfolio-newyear-2'],[19,'asics-1'],[4,'taras-boulba-cjm-1'],[usb.xsol,'xsol-resq-flowchart'],[aiStart+5,'ai-wedding-flyer'],[usb.logo,'couture-creo-logo']],
+ [[0,'ict-12'],[usb.interview,'skysea-interview-1'],[usb.pamph,'skymenu-class-spread'],[1,'line-chat'],[usb.hapyo,'ict-05'],[usb.style,'sky-style-cover-2'],[usb.line,'line-msg-07'],[usb.tankyu,'tq-flyer-front'],[3,'popy-6-2019-09'],[5,'union-calendar-2'],[7,'kuraudia-3'],[8,'kldnews-navy-tuxedo'],[11,'daiichi-scan-1'],[9,'clark-spread-2'],[14,'portfolio-osaka-1'],[15,'portfolio-nakamura-2'],[17,'portfolio-newyear-1'],[16,'portfolio-gakujo-1'],[18,'notredame-1'],[10,'portfolio-kenifine-1'],[6,'hospital-research-1']]
+];
+introRows.forEach(row=>{for(let i=row.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[row[i],row[j]]=[row[j],row[i]];}});
 function mountWorkLoop(){
  const title=content.querySelector('.intro-title');
  if(title){
@@ -617,21 +622,25 @@ function mountWorkLoop(){
  pause.addEventListener('click',()=>{const paused=host.classList.toggle('is-paused');pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'再生する':'一時停止';host.closest('.intro').classList.toggle('is-motion-paused',paused)});
  toolbar.append(label,pause);
  host.append(toolbar);
- [introSelection.slice(0,10),introSelection.slice(10)].forEach((selection,row)=>{
+ introRows.forEach((selection,row)=>{
+  let rowWidth=0;
   const viewport=document.createElement('div');viewport.className='work-loop-viewport tile-viewport';
   const track=document.createElement('div');track.className='work-loop-track tile-track'+(row?' tile-track-reverse':'');
   const group=document.createElement('div');group.className='work-loop-group tile-group';
-  selection.forEach((index,order)=>{
-   const project=projects[index],item=project.images[0];
+  selection.forEach(([index,name],order)=>{
+   const project=projects[index],item=project.images.find(image=>image.src==='assets/'+name+'.webp');
    const view=Object.keys(panels).find(key=>panels[key].includes(index));
    const link=document.createElement('a');link.className='work-tile tile-tone-'+(order%3);link.href='#'+view;link.setAttribute('aria-label',project.title+'：'+view+'を見る');
    const ratio=(item.previewWidth||item.width)/(item.previewHeight||item.height);
-   link.style.setProperty('--tile-width',ratio<.9?'142px':(order%2?'220px':'260px'));
+   const tileWidth=ratio<.9?142:(order%2?220:260);rowWidth+=tileWidth+14;
+   link.style.setProperty('--tile-width',tileWidth+'px');
    link.style.setProperty('--tile-height',row?'158px':'188px');
-   const image=document.createElement('img');image.src=item.previewSrc||item.src;image.alt=item.alt;image.width=item.previewWidth||item.width;image.height=item.previewHeight||item.height;image.decoding='async';
-   const caption=document.createElement('span');caption.textContent={design:'Design',illustration:'Illustration',research:'Research'}[view]+' ↗';
+   const image=document.createElement('img');image.src='assets/loop/'+name+'.webp';image.alt=item.alt;image.width=item.previewWidth||item.width;image.height=item.previewHeight||item.height;image.decoding='async';
+   const caption=document.createElement('span');caption.textContent={design:'Design',illustration:'Illustration',research:'Research',ai:'AI'}[view]+' ↗';
    link.append(image,caption);group.append(link);
   });
+  // 点数が変わっても流れる速さが変わらないよう、段の長さから1周の秒数を決める（px/秒）。
+  track.style.setProperty('--loop-time',(rowWidth/(row?62:97)).toFixed(1)+'s');
   const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(link=>link.tabIndex=-1);
   track.append(group,copy);viewport.append(track);host.append(viewport);
  });
