@@ -468,5 +468,3 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 
 /* 「学校とICT」の作品名は、スマホでも文節で改行する（「情報／誌」のような分かれ方を防ぐ） */
 @media(max-width:650px){.phrase-title .phrase,.phrase-title.phrase{word-break:keep-all;overflow-wrap:anywhere}}
-/* 行頭の「 の左の空きを詰め、本文と左端をそろえる */
-.project h3.phrase-title{text-indent:-.45em;text-spacing-trim:space-all}
