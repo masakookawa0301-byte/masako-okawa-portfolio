@@ -46,12 +46,17 @@ function createPairGallery(items){
   });
   return gallery;
 }
-function createGallery(items,title=''){
+function createGallery(items,title='',allLabel=''){
   if(items.length===2)return createPairGallery(items);
   const gallery=document.createElement('div');gallery.className='flyer-gallery';
   const figure=document.createElement('figure');figure.className='flyer-main';
   const stage=document.createElement('div');stage.className='flyer-stage';
-  const link=document.createElement('a');link.addEventListener('click',event=>{event.preventDefault();openImage(link.href,img.alt,caption.textContent,img.classList.contains('long-artwork'))});
+  const link=document.createElement('a');link.addEventListener('click',event=>{
+    event.preventDefault();
+    if(current.pages){openPageList(current.caption.replace('（見開き）',''),current.pages,{numbered:true});return;}
+    openImage(link.href,img.alt,caption.textContent,img.classList.contains('long-artwork'));
+  });
+  let current=items[0];
   const img=document.createElement('img');img.width=1132;img.height=1600;img.decoding='async';link.append(img);stage.append(link);
   const caption=document.createElement('figcaption');caption.setAttribute('aria-live','polite');figure.append(stage,caption);
   if(items.length>1){
@@ -66,18 +71,24 @@ function createGallery(items,title=''){
     thumbnails.append(button);return button;
   });
   function select(index){
-    const item=items[index];img.width=item.width||1132;img.height=item.previewHeight||item.height||1600;img.width=item.previewWidth||item.width||1132;img.src=item.previewSrc||item.src;img.alt=item.alt;img.classList.toggle('portrait-artwork',itemRatio(item)>1.15);img.classList.toggle('long-artwork',(item.height||1600)/(item.width||1132)>3);link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');caption.textContent=(items.length>1?(index+1)+' / '+items.length+'　':'')+item.caption+(item.previewSrc?'（上部プレビュー・クリックで全体）':'');
+    const item=items[index];current=item;img.width=item.width||1132;img.height=item.previewHeight||item.height||1600;img.width=item.previewWidth||item.width||1132;img.src=item.previewSrc||item.src;img.alt=item.alt;img.classList.toggle('portrait-artwork',itemRatio(item)>1.15);img.classList.toggle('long-artwork',(item.height||1600)/(item.width||1132)>3);link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');caption.textContent=(items.length>1?(index+1)+' / '+items.length+'　':'')+item.caption+(item.previewSrc?'（上部プレビュー・クリックで全体）':'');
     if(item.clicks){
       const result=document.createElement('strong');result.textContent='クリック数：'+item.clicks;
       caption.append(document.createElement('br'),result);
     }
+    if(item.pages){
+      link.setAttribute('aria-label',item.caption+'の記事全体（全'+item.pages.length+'見開き）を表示');link.setAttribute('aria-haspopup','dialog');
+      const note=document.createElement('span');note.className='flyer-pages-note';note.textContent='クリックで記事をすべて読む（全'+item.pages.length+'見開き）';
+      caption.append(document.createElement('br'),note);
+    }else link.removeAttribute('aria-haspopup');
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   }
   select(0);
   if(items.length<=1){gallery.append(figure);return gallery;}
   const all=document.createElement('button');all.type='button';all.className='flyer-view-all';
-  all.setAttribute('aria-haspopup','dialog');all.textContent='全'+items.length+'点を並べて見る';
-  all.addEventListener('click',()=>openPageList(title||'作品画像',items));
+  all.setAttribute('aria-haspopup','dialog');const allPages=items.flatMap(item=>item.pages||[item]);
+  all.textContent=allLabel?allLabel+'（全'+allPages.length+'見開き）':'全'+items.length+'点を並べて見る';
+  all.addEventListener('click',()=>openPageList(title||'作品画像',allPages));
   gallery.append(figure,thumbnails,all);return gallery;
 }
 
@@ -136,30 +147,30 @@ projects.push(...[
     "details": [],
     "images": [
       {
-        "src": "assets/portfolio-clark-1.webp",
-        "width": 1448,
-        "height": 1050,
+        "src": "assets/clark-spread-2.webp",
+        "width": 2404,
+        "height": 1741,
         "caption": "学習システムの見開き",
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：学習システムの見開き"
       },
       {
-        "src": "assets/portfolio-clark-2.webp",
-        "width": 812,
-        "height": 589,
+        "src": "assets/clark-spread-3.webp",
+        "width": 2404,
+        "height": 1741,
         "caption": "カリキュラム・学校生活",
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：カリキュラム・学校生活"
       },
       {
-        "src": "assets/portfolio-clark-3.webp",
-        "width": 1250,
-        "height": 906,
+        "src": "assets/clark-spread-4.webp",
+        "width": 2404,
+        "height": 1741,
         "caption": "留学・国際コース",
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：留学・国際コース"
       },
       {
-        "src": "assets/portfolio-clark-4.webp",
-        "width": 1250,
-        "height": 905,
+        "src": "assets/clark-spread-6.webp",
+        "width": 2404,
+        "height": 1741,
         "caption": "スポーツ・多様な学習コース",
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：スポーツ・多様な学習コース"
       }
@@ -368,6 +379,13 @@ projects.push(...[
 
 // USB作品の追加（2026-10-25）
 projects[0].images=[{"src": "assets/ict-04.webp", "width": 2600, "height": 1851, "caption": "文部科学省に聞く｜生成AIを教師のパートナーに（見開き）", "alt": "情報誌「学校とICT」の誌面：文部科学省に聞く｜生成AIを教師のパートナーに"}, {"src": "assets/ict-01.webp", "width": 2600, "height": 1851, "caption": "解説｜校務DXの現状と生成AIの利活用（見開き）", "alt": "情報誌「学校とICT」の誌面：解説｜校務DXの現状と生成AIの利活用"}, {"src": "assets/ict-06.webp", "width": 2600, "height": 1851, "caption": "インタビュー｜今こそ教師の指導性の発揮を（見開き）", "alt": "情報誌「学校とICT」の誌面：インタビュー｜今こそ教師の指導性の発揮を"}, {"src": "assets/ict-07.webp", "width": 2600, "height": 1851, "caption": "レポート｜学校とICTフォーラム2026 対談（見開き）", "alt": "情報誌「学校とICT」の誌面：レポート｜学校とICTフォーラム2026 対談"}, {"src": "assets/ict-08.webp", "width": 2600, "height": 1851, "caption": "インタビュー｜教職員同士のコミュニケーションで「チームで働く学校」へ（見開き）", "alt": "情報誌「学校とICT」の誌面：インタビュー｜教職員同士のコミュニケーションで「チームで働く学校」へ"}, {"src": "assets/ict-13.webp", "width": 2600, "height": 1851, "caption": "Information｜発表ノート教材の紹介・SKYMENU Cloud オンラインセミナー（見開き）", "alt": "情報誌「学校とICT」の誌面：Information｜発表ノート教材の紹介・SKYMENU Cloud オンラインセミナー（見開き）"}, {"src": "assets/ict-12.webp", "width": 2600, "height": 1851, "caption": "製品紹介｜マインドシート（見開き）", "alt": "情報誌「学校とICT」の誌面：製品紹介｜マインドシート"}, {"src": "assets/ict-10.webp", "width": 2600, "height": 1878, "caption": "Teacher's Community Site｜「先生教えて！」から質問をピックアップ（見開き）", "alt": "情報誌「学校とICT」の誌面：Teacher's Community Site｜「先生教えて！」から質問をピックアップ"}, {"src": "assets/ict-11.webp", "width": 2600, "height": 1851, "caption": "お知らせ｜SKYMENUエキスパートTeacher募集（見開き）", "alt": "情報誌「学校とICT」の誌面：お知らせ｜SKYMENUエキスパートTeacher募集"}];
+// 2見開き目以降。ギャラリーには記事の1見開き目だけを出し、クリックで記事全体を開く。
+for(const [id,count] of [['04',4],['01',4],['06',4],['07',4],['08',3]]){
+  const item=projects[0].images.find(image=>image.src==='assets/ict-'+id+'.webp');
+  item.pages=[item];
+  for(let n=2;n<=count;n++)item.pages.push({...item,pages:undefined,src:'assets/ict-'+id+'-p'+n+'.webp',caption:item.caption.replace('（見開き）','（'+n+'見開き目）'),alt:item.alt+'（'+n+'見開き目）'});
+}
+projects[0].allLabel='全記事・全ページを並べて見る';
 projects[0].title='「学校とICT」｜教育関係者向け情報誌';
 projects[0].description='全国の教育委員会・学校に無料で届ける、ICT活用教育の情報誌（偶数月発行）。文部科学省への取材記事や有識者インタビュー、全国の学校の実践事例などを掲載しています。レイアウト〜印刷までの進行管理を担当しました。';
 projects[0].details=[['TEAM','ライターを含む約7名の制作チームで、取材記事の執筆から校正、進行管理までを分担しています。']];
@@ -655,7 +673,7 @@ function showView(view,{resetScroll=false}={}){
         image.append(li);});
     }else if(project.images){
       const featured=featuredProjects[project.title];
-      image=featured?createFeaturedGallery(project.images,featured):createGallery(project.images,project.title);
+      image=featured?createFeaturedGallery(project.images,featured):createGallery(project.images,project.title,project.allLabel);
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }
@@ -723,9 +741,22 @@ function openPageList(name,items,{numbered=false}={}){
    const img=document.createElement('img');img.src=item.src;img.alt=item.alt;
    img.width=item.width;img.height=item.height;img.decoding='async';
    if(i>0)img.loading='lazy';
-   figure.append(caption,img);grid.append(figure);
+   const zoom=document.createElement('button');zoom.type='button';zoom.className='viewer-page-zoom';
+   zoom.setAttribute('aria-pressed','false');zoom.setAttribute('aria-label',(i+1)+'枚目を文字が読める大きさに拡大');
+   zoom.append(img);
+   zoom.addEventListener('click',event=>{
+     const box=zoom.getBoundingClientRect();
+     const x=event.detail?(event.clientX-box.left)/box.width:0,y=event.detail?(event.clientY-box.top)/box.height:0;
+     const zoomed=scroller.classList.toggle('is-zoomed');zoom.setAttribute('aria-pressed',String(zoomed));
+     const after=zoom.getBoundingClientRect();
+     scroller.scrollLeft=x*after.width-scroller.clientWidth/2;
+     if(event.detail)viewer.scrollTop+=after.top+y*after.height-event.clientY;
+   });
+   const scroller=document.createElement('div');scroller.className='viewer-page-scroll';scroller.append(zoom);
+   figure.append(caption,scroller);grid.append(figure);
  });
- viewerPair.replaceChildren(title,grid);viewerPair.hidden=false;
+ const hint=document.createElement('p');hint.className='viewer-page-hint';hint.textContent='ページを押すと拡大、もう一度押すと元に戻ります。';
+ viewerPair.replaceChildren(title,hint,grid);viewerPair.hidden=false;
  viewer.showModal();viewer.scrollTop=0;document.body.classList.add('viewer-open');
 }
 function openWorkshopReport(spreads){openPageList('「学校とICT」開催レポート',spreads,{numbered:true})}

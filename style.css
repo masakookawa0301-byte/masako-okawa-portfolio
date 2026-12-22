@@ -456,3 +456,12 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
  .sidebar .contact-button,.sidebar.is-compact .contact-button{right:24px}
  .sidebar nav,.sidebar.is-compact nav{left:0;right:0}
 }
+
+/* 記事を全ページ読むための表示 */
+.flyer-pages-note{color:#2559c6;font-weight:700}
+.viewer-page-hint{margin:-6px 0 18px;color:#dbe4f5;font-size:13px;line-height:1.6}
+.viewer-page-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.viewer-page-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.viewer-page-scroll.is-zoomed .viewer-page-zoom{width:200%;cursor:zoom-out}
+.viewer-page-zoom:focus-visible{outline:3px solid #8fb4ff;outline-offset:-3px}
+@media(max-width:650px){.viewer-page-scroll.is-zoomed .viewer-page-zoom{width:360%}}
