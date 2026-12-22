@@ -224,11 +224,11 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .tile-group .work-tile>span{position:absolute;bottom:8px;right:8px;padding:5px 7px;background:#fafbfef0;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;font-size:10px;margin:0}
 .tile-group .work-tile:hover img,.tile-group .work-tile:focus-visible img{transform:scale(1.035)}
 .tile-group .work-tile:hover>span,.tile-group .work-tile:focus-visible>span{opacity:1;transform:none}
-.tile-track{animation-duration:22s}.tile-track-reverse{animation-duration:26s;animation-direction:reverse}
+.tile-track{animation-duration:var(--loop-time,22s)}.tile-track-reverse{animation-direction:reverse}
 .work-loop:has(.tile-group a:focus-visible) .tile-track{animation-play-state:paused}
 @media(hover:hover){.work-loop-viewport:hover .tile-track{animation-play-state:paused}}
 .work-loop.is-paused .tile-track{animation-play-state:paused!important}
-@media(max-width:650px){.intro{padding:18px 0 26px}.intro .intro-kicker{padding-left:8px}.profile h2.intro-title{padding-left:0}.work-loop{margin-top:-5px}.work-loop-toolbar{margin-bottom:0}.work-loop .tile-viewport{padding:5px 0}.tile-group{gap:10px;padding-right:10px}.tile-group .work-tile{flex-basis:calc(var(--tile-width)*.72);width:calc(var(--tile-width)*.72);height:calc(var(--tile-height)*.8);padding:10px}.tile-track{animation-duration:20s}.tile-track-reverse{animation-duration:24s}.work-loop-toolbar button{min-height:32px}}
+@media(max-width:650px){.intro{padding:18px 0 26px}.intro .intro-kicker{padding-left:8px}.profile h2.intro-title{padding-left:0}.work-loop{margin-top:-5px}.work-loop-toolbar{margin-bottom:0}.work-loop .tile-viewport{padding:5px 0}.tile-group{gap:10px;padding-right:10px}.tile-group .work-tile{flex-basis:calc(var(--tile-width)*.72);width:calc(var(--tile-width)*.72);height:calc(var(--tile-height)*.8);padding:10px}.tile-track{animation-duration:calc(var(--loop-time,22s)*.91)}.work-loop-toolbar button{min-height:32px}}
 @media(prefers-reduced-motion:reduce){.intro{animation:none}.tile-track{animation:none}.tile-group .work-tile img,.tile-group .work-tile:hover img,.tile-group .work-tile:focus-visible img{transform:none;transition:none}.tile-group .work-tile>span{transition:none}}
 
 /* Name-led opening with open white space and no gradient treatment. */
