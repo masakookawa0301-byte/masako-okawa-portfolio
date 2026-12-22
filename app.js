@@ -22,16 +22,6 @@ projects[4].details=[['PERSONA','アウトドアに関心がある人・ない�
 projects[4].images=[{"src": "assets/taras-boulba-cjm-1.webp", "caption": "関心がある人のペルソナ", "alt": "タラスブルバのリサーチ資料：関心がある人のペルソナ", "width": 2000, "height": 1415}, {"src": "assets/taras-boulba-cjm-2.webp", "caption": "関心がある人のカスタマージャーニー", "alt": "タラスブルバのリサーチ資料：関心がある人のカスタマージャーニー", "width": 2200, "height": 1556}, {"src": "assets/taras-boulba-cjm-3.webp", "caption": "関心がない人のペルソナ", "alt": "タラスブルバのリサーチ資料：関心がない人のペルソナ", "width": 2200, "height": 1556}, {"src": "assets/taras-boulba-cjm-4.webp", "caption": "関心がない人のカスタマージャーニー", "alt": "タラスブルバのリサーチ資料：関心がない人のカスタマージャーニー", "width": 2200, "height": 1556}];
 
 function itemRatio(item){return (item.previewHeight||item.height||1600)/(item.previewWidth||item.width||1132)}
-function galleryStageHeight(items,width){
-  const mobile=window.matchMedia('(max-width: 650px)').matches,vh=window.innerHeight;
-  return Math.ceil(Math.max(...items.map(item=>{
-    const ratio=itemRatio(item),natural=item.previewWidth||item.width||1132;
-    const long=(item.height||1600)/(item.width||1132)>3,portrait=ratio>1.15;
-    const maxWidth=long?360:portrait?420:600;
-    const maxHeight=long?Math.min(mobile?420:480,vh*(mobile?.56:.6)):portrait?Math.min(mobile?480:560,vh*(mobile?.62:.65)):Math.min(460,vh*.6);
-    return Math.min(Math.min(width,maxWidth,natural)*ratio,maxHeight);
-  })));
-}
 function createPairGallery(items){
   const gallery=document.createElement('div');
   gallery.className='flyer-gallery flyer-pair-gallery'+(items.every(item=>itemRatio(item)>1)?' is-portrait-pair':'');
@@ -59,10 +49,6 @@ function createGallery(items,title='',allLabel=''){
   let current=items[0];
   const img=document.createElement('img');img.width=1132;img.height=1600;img.decoding='async';link.append(img);stage.append(link);
   const caption=document.createElement('figcaption');caption.setAttribute('aria-live','polite');figure.append(stage,caption);
-  if(items.length>1){
-    const fitStage=()=>{const width=figure.clientWidth;if(width)stage.style.minHeight=galleryStageHeight(items,width)+'px'};
-    if('ResizeObserver' in window)new ResizeObserver(fitStage).observe(figure);else requestAnimationFrame(fitStage);
-  }
   const thumbnails=document.createElement('div');thumbnails.className='flyer-thumbnails';thumbnails.setAttribute('role','group');thumbnails.setAttribute('aria-label','表示する作品画像を選ぶ');
   const buttons=items.map((item,index)=>{
     const button=document.createElement('button');button.type='button';button.className='flyer-thumbnail';button.setAttribute('aria-label',item.caption+'を表示');
