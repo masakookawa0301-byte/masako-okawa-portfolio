@@ -574,7 +574,7 @@ usb.anniversary=projects.push({
   details:[],
   images:[{src:'assets/exit-10th-anniversary.png',width:160,height:178,caption:'10周年記念ロゴ',alt:'赤と金で10th Anniversaryを表現したエクジットの10周年記念ロゴ'}]
 })-1;
-const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,{heading:"他媒体との連携",cross:true},usb.hapyo,usb.tankyu,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
+const panels={profile:[],design:[{heading:'文教関連'},1,usb.line,{heading:"他媒体との連携",cross:true},usb.hapyo,usb.tankyu,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,0,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
 function revealWorks(){
