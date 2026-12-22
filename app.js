@@ -147,13 +147,6 @@ projects.push(...[
     "details": [],
     "images": [
       {
-        "src": "assets/clark-spread-1.webp",
-        "width": 2404,
-        "height": 1741,
-        "caption": "スクールコンセプト・コース紹介",
-        "alt": "クラーク記念国際高等学校｜札幌校 学校案内：スクールコンセプト・コース紹介"
-      },
-      {
         "src": "assets/clark-spread-2.webp",
         "width": 2404,
         "height": 1741,
@@ -175,25 +168,11 @@ projects.push(...[
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：留学・国際コース"
       },
       {
-        "src": "assets/clark-spread-5.webp",
-        "width": 2404,
-        "height": 1741,
-        "caption": "総合進学コース",
-        "alt": "クラーク記念国際高等学校｜札幌校 学校案内：総合進学コース"
-      },
-      {
         "src": "assets/clark-spread-6.webp",
         "width": 2404,
         "height": 1741,
         "caption": "スポーツ・多様な学習コース",
         "alt": "クラーク記念国際高等学校｜札幌校 学校案内：スポーツ・多様な学習コース"
-      },
-      {
-        "src": "assets/clark-spread-9.webp",
-        "width": 2404,
-        "height": 1741,
-        "caption": "交通アクセス・出身中学校",
-        "alt": "クラーク記念国際高等学校｜札幌校 学校案内：交通アクセス・出身中学校"
       }
     ]
   },
