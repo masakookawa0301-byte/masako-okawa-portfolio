@@ -52,7 +52,7 @@ function createGallery(items,title='',allLabel=''){
   const thumbnails=document.createElement('div');thumbnails.className='flyer-thumbnails';thumbnails.setAttribute('role','group');thumbnails.setAttribute('aria-label','表示する作品画像を選ぶ');
   const buttons=items.map((item,index)=>{
     const button=document.createElement('button');button.type='button';button.className='flyer-thumbnail';button.setAttribute('aria-label',item.caption+'を表示');
-    const thumbnail=document.createElement('img');thumbnail.src=item.previewSrc||item.src;thumbnail.alt='';thumbnail.width=item.previewWidth||item.width||1132;thumbnail.height=item.previewHeight||item.height||1600;thumbnail.loading='lazy';button.append(thumbnail);
+    const thumbnail=document.createElement('img');thumbnail.src=item.thumbSrc||item.previewSrc||item.src;thumbnail.alt='';thumbnail.width=item.previewWidth||item.width||1132;thumbnail.height=item.previewHeight||item.height||1600;thumbnail.loading='lazy';button.append(thumbnail);
     button.addEventListener('click',()=>{select(index);button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})});
     thumbnails.append(button);return button;
   });
@@ -371,6 +371,9 @@ for(const [id,count] of [['04',4],['01',4],['06',4],['07',4],['08',3]]){
   item.pages=[item];
   for(let n=2;n<=count;n++)item.pages.push({...item,pages:undefined,src:'assets/ict-'+id+'-p'+n+'.webp',caption:item.caption.replace('（見開き）','（'+n+'見開き目）'),alt:item.alt+'（'+n+'見開き目）'});
 }
+// 一覧の小さい画像は軽い縮小版を使う（原寸を9枚同時に読むとスマホで重いため）。
+for(const item of projects[0].images)item.thumbSrc=item.src.replace('assets/','assets/thumb/');
+projects[0].phraseTitle=true;
 projects[0].allLabel='全記事・全ページを並べて見る';
 projects[0].title='「学校とICT」｜教育関係者向け情報誌';
 projects[0].description='全国の教育委員会・学校に無料で届ける、ICT活用教育の情報誌（偶数月発行）。文部科学省への取材記事や有識者インタビュー、全国の学校の実践事例などを掲載しています。レイアウト〜印刷までの進行管理を担当しました。';
@@ -671,7 +674,7 @@ function showView(view,{resetScroll=false}={}){
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }
-    const title=document.createElement('h3');title.textContent=project.title;
+    const title=document.createElement('h3');title.textContent=project.title;if(project.phraseTitle)title.className='phrase-title';
     const description=document.createElement('p');description.textContent=project.description;
     const detailParagraphs=project.details.map(([,value])=>{const paragraph=document.createElement('p');paragraph.textContent=value;return paragraph});
     article.append(title,description,...detailParagraphs,image);

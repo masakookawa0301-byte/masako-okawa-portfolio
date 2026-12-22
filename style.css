@@ -465,3 +465,6 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .viewer-page-scroll.is-zoomed .viewer-page-zoom{width:200%;cursor:zoom-out}
 .viewer-page-zoom:focus-visible{outline:3px solid #8fb4ff;outline-offset:-3px}
 @media(max-width:650px){.viewer-page-scroll.is-zoomed .viewer-page-zoom{width:360%}}
+
+/* 「学校とICT」の作品名は、スマホでも文節で改行する（「情報／誌」のような分かれ方を防ぐ） */
+@media(max-width:650px){.phrase-title .phrase,.phrase-title.phrase{word-break:keep-all;overflow-wrap:anywhere}}
