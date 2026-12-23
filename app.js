@@ -85,17 +85,27 @@ projects[5].images=[
  {src:'assets/union-calendar-2.webp',caption:'紙面下部｜バナナの豆知識、販売までの流れ、LINEスタンプの案内',alt:'タベゴローのイラスト、バナナの豆知識、育成から販売までの流れの図解、LINEスタンプの案内を掲載したカレンダーの紙面',width:2400,height:1800}
 ];
 projects[3].title='通信教材「ポピー」｜外表紙の企画・ディレクション';
-projects[3].description='通信教材「ポピー」の外表紙を約1年半担当。企画考案、進捗管理、イラスト発注、デザイン制作まで進行しました。各地の文化や名所を地図とクイズで紹介した外表紙を掲載しています。';
+projects[3].description='通信教材「ポピー」の外表紙を約1年半担当。企画考案、進捗管理、イラスト発注、デザイン制作まで進行しました。各地の文化や名所を地図とクイズで紹介した外表紙を、18号分掲載しています。';
 projects[3].details=[];
 projects[3].images=[
- {src:'assets/popy-5-2019-04.webp',width:2527,height:1701,caption:'小学ポピー5年・2019年4月号｜ヨーロッパ（1936年ベルリンオリンピック）',alt:'ヨーロッパの地図と1936年ベルリンオリンピックの聖火リレークイズを組み合わせた小学ポピー5年4月号の外表紙'},
- {src:'assets/popy-5-2019-07.webp',width:2550,height:1730,caption:'小学ポピー5年・2019年7月号｜オーストラリア（2000年シドニーオリンピック）',alt:'オーストラリアの地図と2000年シドニーオリンピックの聖火リレークイズを組み合わせた小学ポピー5年7月号の外表紙'},
- {src:'assets/popy-5-2019-08.webp',width:2527,height:1701,caption:'小学ポピー5年・2019年8月号｜ブラジル（2016年リオオリンピック）',alt:'ブラジルの地図と2016年リオオリンピックの聖火リレークイズを組み合わせた小学ポピー5年8月号の外表紙'},
- {src:'assets/popy-6-2019-09.webp',width:2550,height:1730,caption:'小学ポピー6年・2019年9月号｜スペイン（1992年バルセロナオリンピック）',alt:'スペインの地図と1992年バルセロナオリンピックの聖火リレークイズを組み合わせた小学ポピー6年9月号の外表紙'},
- {src:'assets/popy-2-1.webp',width:2504,height:1701,caption:'小学ポピー5年・2019年10月号｜イギリス（2012年ロンドンオリンピック）',alt:'イギリスの地図と2012年ロンドンオリンピックの聖火リレークイズを組み合わせた小学ポピー5年10月号の外表紙'},
- {src:'assets/popy-6-2019-11.webp',width:2550,height:1730,caption:'小学ポピー6年・2019年11月号｜イタリア（2006年トリノオリンピック）',alt:'イタリアの地図と2006年トリノオリンピックの聖火リレークイズを組み合わせた小学ポピー6年11月号の外表紙'},
- {src:'assets/popy-1-1.webp',width:2516,height:1701,caption:'小学ポピー6年・2019年12月号｜カナダ（2010年バンクーバーオリンピック）',alt:'カナダの地図と2010年バンクーバーオリンピックの聖火リレークイズを組み合わせた小学ポピー6年12月号の外表紙'},
- {src:'assets/popy-5-2020-01.webp',width:2516,height:1701,caption:'小学ポピー5年・2020年1月号｜ロシア（2014年ソチオリンピック）',alt:'ロシアの地図と2014年ソチオリンピックの聖火リレークイズを組み合わせた小学ポピー5年1月号の外表紙'}
+ {src:'assets/popy-5-2019-04.webp',previewSrc:'assets/thumb/popy-5-2019-04.webp',previewWidth:1000,previewHeight:672,width:2528,height:1700,caption:'小学ポピー5年・2019年4月号｜ヨーロッパ（1936年ベルリンオリンピック）',alt:'ヨーロッパの地図と1936年ベルリンオリンピックの聖火リレークイズを組み合わせた小学ポピー5年4月号の外表紙'},
+ {src:'assets/popy-6-2019-04.webp',previewSrc:'assets/thumb/popy-6-2019-04.webp',previewWidth:1000,previewHeight:672,width:2528,height:1700,caption:'小学ポピー6年・2019年4月号｜ヨーロッパ（1936年ベルリンオリンピック）',alt:'ヨーロッパの地図と1936年ベルリンオリンピックの聖火リレークイズを組み合わせた小学ポピー6年4月号の外表紙'},
+ {src:'assets/popy-5-2019-05.webp',previewSrc:'assets/thumb/popy-5-2019-05.webp',previewWidth:1000,previewHeight:679,width:2505,height:1700,caption:'小学ポピー5年・2019年5月号｜アメリカ（1996年アトランタオリンピック）',alt:'アメリカの地図と1996年アトランタオリンピックの聖火リレークイズを組み合わせた小学ポピー5年5月号の外表紙'},
+ {src:'assets/popy-6-2019-05.webp',previewSrc:'assets/thumb/popy-6-2019-05.webp',previewWidth:1000,previewHeight:679,width:2505,height:1700,caption:'小学ポピー6年・2019年5月号｜アメリカ（1996年アトランタオリンピック）',alt:'アメリカの地図と1996年アトランタオリンピックの聖火リレークイズを組み合わせた小学ポピー6年5月号の外表紙'},
+ {src:'assets/popy-5-2019-06.webp',previewSrc:'assets/thumb/popy-5-2019-06.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー5年・2019年6月号｜中国（2008年ペキンオリンピック）',alt:'中国の地図と2008年ペキンオリンピックの聖火リレークイズを組み合わせた小学ポピー5年6月号の外表紙'},
+ {src:'assets/popy-6-2019-06.webp',previewSrc:'assets/thumb/popy-6-2019-06.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー6年・2019年6月号｜中国（2008年ペキンオリンピック）',alt:'中国の地図と2008年ペキンオリンピックの聖火リレークイズを組み合わせた小学ポピー6年6月号の外表紙'},
+ {src:'assets/popy-5-2019-07.webp',previewSrc:'assets/thumb/popy-5-2019-07.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー5年・2019年7月号｜オーストラリア（2000年シドニーオリンピック）',alt:'オーストラリアの地図と2000年シドニーオリンピックの聖火リレークイズを組み合わせた小学ポピー5年7月号の外表紙'},
+ {src:'assets/popy-6-2019-07.webp',previewSrc:'assets/thumb/popy-6-2019-07.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー6年・2019年7月号｜オーストラリア（2000年シドニーオリンピック）',alt:'オーストラリアの地図と2000年シドニーオリンピックの聖火リレークイズを組み合わせた小学ポピー6年7月号の外表紙'},
+ {src:'assets/popy-5-2019-08.webp',width:2528,height:1700,caption:'小学ポピー5年・2019年8月号｜ブラジル（2016年リオオリンピック）',alt:'ブラジルの地図と2016年リオオリンピックの聖火リレークイズを組み合わせた小学ポピー5年8月号の外表紙'},
+ {src:'assets/popy-6-2019-08.webp',previewSrc:'assets/thumb/popy-6-2019-08.webp',previewWidth:1000,previewHeight:672,width:2528,height:1700,caption:'小学ポピー6年・2019年8月号｜ブラジル（2016年リオオリンピック）',alt:'ブラジルの地図と2016年リオオリンピックの聖火リレークイズを組み合わせた小学ポピー6年8月号の外表紙'},
+ {src:'assets/popy-5-2019-09.webp',previewSrc:'assets/thumb/popy-5-2019-09.webp',previewWidth:1000,previewHeight:672,width:2528,height:1700,caption:'小学ポピー5年・2019年9月号｜スペイン（1992年バルセロナオリンピック）',alt:'スペインの地図と1992年バルセロナオリンピックの聖火リレークイズを組み合わせた小学ポピー5年9月号の外表紙'},
+ {src:'assets/popy-6-2019-09.webp',previewSrc:'assets/thumb/popy-6-2019-09.webp',previewWidth:1000,previewHeight:672,width:2528,height:1700,caption:'小学ポピー6年・2019年9月号｜スペイン（1992年バルセロナオリンピック）',alt:'スペインの地図と1992年バルセロナオリンピックの聖火リレークイズを組み合わせた小学ポピー6年9月号の外表紙'},
+ {src:'assets/popy-2-1.webp',width:2505,height:1700,caption:'小学ポピー5年・2019年10月号｜イギリス（2012年ロンドンオリンピック）',alt:'イギリスの地図と2012年ロンドンオリンピックの聖火リレークイズを組み合わせた小学ポピー5年10月号の外表紙'},
+ {src:'assets/popy-6-2019-10.webp',previewSrc:'assets/thumb/popy-6-2019-10.webp',previewWidth:1000,previewHeight:679,width:2505,height:1700,caption:'小学ポピー6年・2019年10月号｜イギリス（2012年ロンドンオリンピック）',alt:'イギリスの地図と2012年ロンドンオリンピックの聖火リレークイズを組み合わせた小学ポピー6年10月号の外表紙'},
+ {src:'assets/popy-5-2019-11.webp',previewSrc:'assets/thumb/popy-5-2019-11.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー5年・2019年11月号｜イタリア（2006年トリノオリンピック）',alt:'イタリアの地図と2006年トリノオリンピックの聖火リレークイズを組み合わせた小学ポピー5年11月号の外表紙'},
+ {src:'assets/popy-6-2019-11.webp',previewSrc:'assets/thumb/popy-6-2019-11.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー6年・2019年11月号｜イタリア（2006年トリノオリンピック）',alt:'イタリアの地図と2006年トリノオリンピックの聖火リレークイズを組み合わせた小学ポピー6年11月号の外表紙'},
+ {src:'assets/popy-1-1.webp',width:2517,height:1700,caption:'小学ポピー6年・2019年12月号｜カナダ（2010年バンクーバーオリンピック）',alt:'カナダの地図と2010年バンクーバーオリンピックの聖火リレークイズを組み合わせた小学ポピー6年12月号の外表紙'},
+ {src:'assets/popy-5-2020-01.webp',previewSrc:'assets/thumb/popy-5-2020-01.webp',previewWidth:1000,previewHeight:675,width:2517,height:1700,caption:'小学ポピー5年・2020年1月号｜ロシア（2014年ソチオリンピック）',alt:'ロシアの地図と2014年ソチオリンピックの聖火リレークイズを組み合わせた小学ポピー5年1月号の外表紙'}
 ];
 projects.push({
  title:'病院｜利用体験の整理とデジタルサイネージ提案',
@@ -484,7 +494,7 @@ const featuredProjects={
   },
   '通信教材「ポピー」｜外表紙の企画・ディレクション':{
     items:[['assets/popy-5-2019-08.webp','8月号｜ブラジル'],['assets/popy-2-1.webp','10月号｜イギリス'],['assets/popy-1-1.webp','12月号｜カナダ']],
-    moreLabel:'ほかの号・コンペ案を見る',
+    moreLabel:'ほかの15号・コンペ案を見る',
     archive:true,
     competition:{src:'assets/popy-6-cover-competition.webp',width:524,height:734,caption:'小学ポピー6年・4月号｜コンペ提出案',alt:'キリンと棒高跳びを題材にした小学ポピー6年4月号の表紙コンペ提出案'}
   }
