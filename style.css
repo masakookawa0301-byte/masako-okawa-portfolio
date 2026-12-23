@@ -470,3 +470,7 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 @media(max-width:650px){.phrase-title .phrase,.phrase-title.phrase{word-break:keep-all;overflow-wrap:anywhere}}
 /* 行頭の「 の左の空きを詰め、本文と左端をそろえる */
 .project h3.phrase-title{text-indent:-.45em;text-spacing-trim:space-all}
+
+/* Transparent artwork stays on white in the dark enlarged view. */
+#image-viewer img{background:#fff}
+#image-viewer #viewer-image[src$="exit-10th-anniversary.png"]{box-sizing:content-box;padding:32px}
