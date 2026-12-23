@@ -78,7 +78,7 @@ function createGallery(items,title='',allLabel=''){
   gallery.append(figure,thumbnails,all);return gallery;
 }
 
-projects.push({title:'UNION｜タベゴロー卓上カレンダー',description:'UNIONのバナナのキャラクター「タベゴロー」を用いた卓上カレンダー。日付に加え、卸売市場の休市日・開市日を記号で掲載した、仕事で使えるカレンダーです。',details:[]});
+projects.push({title:'UNION｜タベゴロー卓上カレンダー',description:'UNIONのバナナのキャラクター「タベゴロー」を用いた卓上カレンダー。日付に加え、卸売市場の休市日・開市日を記号で掲載した、仕事で使えるカレンダーです。台紙はトムソン加工でバナナの形に型抜きし、めくると窓から見える色が緑から黄色へ変わることで、バナナが熟れていく様子を表現しています。',details:[]});
 
 projects[5].images=[
  {src:'assets/union-calendar-1.webp',caption:'卓上カレンダーの全体写真',alt:'UNIONのロゴとタベゴロー、卸売市場の休市日・開市日を掲載した2021年1月の卓上カレンダー',width:2400,height:1800},
