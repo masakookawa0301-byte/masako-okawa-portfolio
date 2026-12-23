@@ -78,11 +78,11 @@ function createGallery(items,title='',allLabel=''){
   gallery.append(figure,thumbnails,all);return gallery;
 }
 
-projects.push({title:'UNION｜タベゴロー卓上カレンダー',description:'UNIONのバナナのキャラクター「タベゴロー」を用いた卓上カレンダー。日付に加え、卸売市場の休市日・開市日を記号で掲載した、仕事で使えるカレンダーです。台紙はトムソン加工でバナナの形に型抜きし、めくると窓から見える色が緑から黄色へ変わることで、バナナが熟れていく様子を表現しています。',details:[]});
+projects.push({title:'UNION｜タベゴロー卓上カレンダー',description:'UNIONのバナナのキャラクター「タベゴロー」を用いた卓上カレンダー。日付に加え、卸売市場の休市日・開市日を記号で掲載した、仕事で使えるカレンダーです。トムソン加工（型抜き）を使い、台紙のバナナ形の窓から見える色が、1月から12月にかけて緑から黄色へ変わり、バナナがだんだん熟れていく様子を表現しました。紙面の下部では毎年、バナナの豆知識や、育成から黄色く熟れて販売されるまでの流れをイラストで紹介し、LINEスタンプへの誘導も盛り込みました。',details:[]});
 
 projects[5].images=[
  {src:'assets/union-calendar-1.webp',caption:'卓上カレンダーの全体写真',alt:'UNIONのロゴとタベゴロー、卸売市場の休市日・開市日を掲載した2021年1月の卓上カレンダー',width:2400,height:1800},
- {src:'assets/union-calendar-2.webp',caption:'日付とキャラクターを用いた紙面の詳細',alt:'タベゴローのイラスト、バナナの豆知識や流通の図解を掲載したカレンダーの紙面',width:2400,height:1800}
+ {src:'assets/union-calendar-2.webp',caption:'紙面下部｜バナナの豆知識、販売までの流れ、LINEスタンプの案内',alt:'タベゴローのイラスト、バナナの豆知識、育成から販売までの流れの図解、LINEスタンプの案内を掲載したカレンダーの紙面',width:2400,height:1800}
 ];
 projects[3].title='通信教材「ポピー」｜外表紙の企画・ディレクション';
 projects[3].description='通信教材「ポピー」の外表紙を約1年半担当。企画考案、進捗管理、イラスト発注、デザイン制作まで進行しました。各地の文化や名所を地図とクイズで紹介した外表紙を掲載しています。';
