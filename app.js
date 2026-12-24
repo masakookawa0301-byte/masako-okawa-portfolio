@@ -803,3 +803,22 @@ mobileMenuToggle.addEventListener('click',()=>{
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobileSidebar.classList.contains('is-menu-open')){closeMobileMenu();mobileMenuToggle.focus()}});
 document.addEventListener('click',event=>{if(!mobileSidebar.contains(event.target))closeMobileMenu()});
+
+// 開いたままの古いページを、公開中の版に合わせて読み直す。index.html の app.js / style.css の ?v= を見比べる。
+const assetVersions=doc=>['script[src^="app.js"]','link[href^="style.css"]'].map(selector=>{const el=doc.querySelector(selector);return el?el.getAttribute('src')||el.getAttribute('href'):''}).join('|');
+let lastVersionCheck=0;
+async function reloadIfOutdated(){
+ if(document.hidden||viewer.open||Date.now()-lastVersionCheck<60000)return;
+ lastVersionCheck=Date.now();
+ try{
+  const response=await fetch(location.pathname,{cache:'no-store'});if(!response.ok)return;
+  const latest=assetVersions(new DOMParser().parseFromString(await response.text(),'text/html'));
+  if(!latest.includes('app.js')||latest===assetVersions(document))return;
+  // 同じ版で読み直しを繰り返さない。
+  if(sessionStorage.getItem('reloaded-for')===latest||viewer.open)return;
+  sessionStorage.setItem('reloaded-for',latest);location.reload();
+ }catch{}
+}
+document.addEventListener('visibilitychange',reloadIfOutdated);
+window.addEventListener('pageshow',reloadIfOutdated);
+window.addEventListener('focus',reloadIfOutdated);
