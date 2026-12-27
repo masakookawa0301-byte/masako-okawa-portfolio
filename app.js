@@ -22,60 +22,56 @@ projects[4].details=[['PERSONA','アウトドアに関心がある人・ない�
 projects[4].images=[{"src": "assets/taras-boulba-cjm-1.webp", "caption": "関心がある人のペルソナ", "alt": "タラスブルバのリサーチ資料：関心がある人のペルソナ", "width": 2000, "height": 1415}, {"src": "assets/taras-boulba-cjm-2.webp", "caption": "関心がある人のカスタマージャーニー", "alt": "タラスブルバのリサーチ資料：関心がある人のカスタマージャーニー", "width": 2200, "height": 1556}, {"src": "assets/taras-boulba-cjm-3.webp", "caption": "関心がない人のペルソナ", "alt": "タラスブルバのリサーチ資料：関心がない人のペルソナ", "width": 2200, "height": 1556}, {"src": "assets/taras-boulba-cjm-4.webp", "caption": "関心がない人のカスタマージャーニー", "alt": "タラスブルバのリサーチ資料：関心がない人のカスタマージャーニー", "width": 2200, "height": 1556}];
 
 function itemRatio(item){return (item.previewHeight||item.height||1600)/(item.previewWidth||item.width||1132)}
-function createPairGallery(items){
-  const gallery=document.createElement('div');
-  gallery.className='flyer-gallery flyer-pair-gallery'+(items.every(item=>itemRatio(item)>1)?' is-portrait-pair':'');
-  items.forEach((item,index)=>{
-    const figure=document.createElement('figure');figure.className='flyer-pair-item';
-    const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');
-    const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
-    img.width=item.previewWidth||item.width||1132;img.height=item.previewHeight||item.height||1600;img.decoding='async';img.loading='lazy';
-    link.append(img);link.addEventListener('click',event=>{event.preventDefault();openImage(link.href,img.alt,item.caption)});
-    const caption=document.createElement('figcaption');caption.textContent=(index+1)+' / '+items.length+'　'+item.caption;
-    figure.append(link,caption);gallery.append(figure);
-  });
-  return gallery;
-}
-function createGallery(items,title='',allLabel=''){
-  if(items.length===2)return createPairGallery(items);
-  const gallery=document.createElement('div');gallery.className='flyer-gallery';
-  const figure=document.createElement('figure');figure.className='flyer-main';
-  const stage=document.createElement('div');stage.className='flyer-stage';
-  const link=document.createElement('a');link.addEventListener('click',event=>{
-    event.preventDefault();
-    if(current.pages){openPageList(current.caption.replace('（見開き）',''),current.pages,{numbered:true});return;}
-    openImage(link.href,img.alt,caption.textContent,img.classList.contains('long-artwork'));
-  });
-  let current=items[0];
-  const img=document.createElement('img');img.width=1132;img.height=1600;img.decoding='async';link.append(img);stage.append(link);
-  const caption=document.createElement('figcaption');caption.setAttribute('aria-live','polite');figure.append(stage,caption);
-  const thumbnails=document.createElement('div');thumbnails.className='flyer-thumbnails';thumbnails.setAttribute('role','group');thumbnails.setAttribute('aria-label','表示する作品画像を選ぶ');
-  const buttons=items.map((item,index)=>{
-    const button=document.createElement('button');button.type='button';button.className='flyer-thumbnail';button.setAttribute('aria-label',item.caption+'を表示');
-    const thumbnail=document.createElement('img');thumbnail.src=item.thumbSrc||item.previewSrc||item.src;thumbnail.alt='';thumbnail.width=item.previewWidth||item.width||1132;thumbnail.height=item.previewHeight||item.height||1600;thumbnail.loading='lazy';button.append(thumbnail);
-    button.addEventListener('click',()=>{select(index);button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})});
-    thumbnails.append(button);return button;
-  });
-  function select(index){
-    const item=items[index];current=item;img.width=item.width||1132;img.height=item.previewHeight||item.height||1600;img.width=item.previewWidth||item.width||1132;img.src=item.previewSrc||item.src;img.alt=item.alt;img.classList.toggle('portrait-artwork',itemRatio(item)>1.15);img.classList.toggle('long-artwork',(item.height||1600)/(item.width||1132)>3);link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');caption.textContent=(items.length>1?(index+1)+' / '+items.length+'　':'')+item.caption+(item.previewSrc?'（上部プレビュー・クリックで全体）':'');
-    if(item.clicks){
-      const result=document.createElement('strong');result.textContent='クリック数：'+item.clicks;
-      caption.append(document.createElement('br'),result);
-    }
-    if(item.pages){
-      link.setAttribute('aria-label',item.caption+'の記事全体（全'+item.pages.length+'見開き）を表示');link.setAttribute('aria-haspopup','dialog');
-      const note=document.createElement('span');note.className='flyer-pages-note';note.textContent='クリックで記事をすべて読む（全'+item.pages.length+'見開き）';
-      caption.append(document.createElement('br'),note);
-    }else link.removeAttribute('aria-haspopup');
-    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+const isLongArtwork=item=>(item.height||1600)/(item.width||1132)>3;
+function createArtworkFigure(item,label,className){
+  const figure=document.createElement('figure');figure.className=className;
+  const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');
+  const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
+  img.width=item.previewWidth||item.width||1132;img.height=item.previewHeight||item.height||1600;img.decoding='async';img.loading='lazy';
+  link.append(img);
+  const caption=document.createElement('figcaption');caption.textContent=label+(isLongArtwork(item)?'（上部プレビュー・クリックで全体）':'');
+  if(item.clicks){
+    const result=document.createElement('strong');result.textContent='クリック数：'+item.clicks;
+    caption.append(document.createElement('br'),result);
   }
-  select(0);
-  if(items.length<=1){gallery.append(figure);return gallery;}
-  const all=document.createElement('button');all.type='button';all.className='flyer-view-all';
-  all.setAttribute('aria-haspopup','dialog');const allPages=items.flatMap(item=>item.pages||[item]);
-  all.textContent=allLabel?allLabel+'（全'+allPages.length+'見開き）':'全'+items.length+'点を並べて見る';
-  all.addEventListener('click',()=>openPageList(title||'作品画像',allPages));
-  gallery.append(figure,thumbnails,all);return gallery;
+  if(item.pages){
+    link.setAttribute('aria-label',item.caption+'の記事全体（全'+item.pages.length+'見開き）を表示');link.setAttribute('aria-haspopup','dialog');
+    const note=document.createElement('span');note.className='flyer-pages-note';note.textContent='クリックで記事をすべて読む（全'+item.pages.length+'見開き）';
+    caption.append(document.createElement('br'),note);
+  }
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    if(item.pages)openPageList(item.caption.replace('（見開き）',''),item.pages,{numbered:true});
+    else openImage(link.href,img.alt,label,isLongArtwork(item));
+  });
+  figure.append(link,caption);return figure;
+}
+// 複数点の作品は、切り替えなしで全点を並べる。3点以上は縦長3列・横長2列（スマホは縦長2列・横長1列）。
+function createGallery(items,title='',allLabel=''){
+  const gallery=document.createElement('div');gallery.className='flyer-gallery';
+  if(items.length===1){
+    const [item]=items,figure=createArtworkFigure(item,item.caption,'flyer-main'),img=figure.querySelector('img');
+    img.classList.toggle('portrait-artwork',itemRatio(item)>1.15);img.classList.toggle('long-artwork',isLongArtwork(item));
+    gallery.append(figure);return gallery;
+  }
+  if(items.length===2){
+    gallery.classList.add('flyer-pair-gallery');
+    if(items.every(item=>itemRatio(item)>1))gallery.classList.add('is-portrait-pair');
+  }else gallery.classList.add('flyer-all-gallery');
+  items.forEach((item,index)=>{
+    const figure=createArtworkFigure(item,(index+1)+' / '+items.length+'　'+item.caption,'flyer-pair-item');
+    if(itemRatio(item)<.84)figure.classList.add('is-wide');
+    if(isLongArtwork(item))figure.classList.add('is-long');
+    gallery.append(figure);
+  });
+  if(allLabel){
+    const allPages=items.flatMap(item=>item.pages||[item]);
+    const all=document.createElement('button');all.type='button';all.className='flyer-view-all';all.setAttribute('aria-haspopup','dialog');
+    all.textContent=allLabel+'（全'+allPages.length+'見開き）';
+    all.addEventListener('click',()=>openPageList(title||'作品画像',allPages));
+    gallery.append(all);
+  }
+  return gallery;
 }
 
 projects.push({title:'UNION｜タベゴロー卓上カレンダー',description:'UNIONのバナナのキャラクター「タベゴロー」を用いた卓上カレンダー。日付に加え、卸売市場の休市日・開市日を記号で掲載した、仕事で使えるカレンダーです。トムソン加工（型抜き）を使い、台紙のバナナ形の窓から見える色が、1月から12月にかけて緑から黄色へ変わり、バナナがだんだん熟れていく様子を表現しました。紙面の下部では毎年、バナナの豆知識や、育成から黄色く熟れて販売されるまでの流れをイラストで紹介し、LINEスタンプへの誘導も盛り込みました。',details:[]});
@@ -468,16 +464,15 @@ usb.tankyu=projects.push({
   details:[['ROLE','担当：告知チラシ、LINE配信画像、コミュニティサイト掲載用素材、当日のPowerPoint表紙、情報誌の誌面デザイン。']],
   images:[
    {src:'assets/tq-flyer-front.webp',width:1280,height:1811,caption:'告知チラシ｜表面',alt:'5つの授業エレメンツと開催情報を掲載した公開勉強会のチラシ表面'},
+   {src:'assets/tq-flyer-back.webp',width:1280,height:1811,caption:'告知チラシ｜裏面',alt:'告知チラシの裏面・当日プログラム'},
    {src:'assets/line-banner-3.webp',width:900,height:1229,caption:'LINE｜告知画像',alt:'「探究的な学びを充実させる授業づくり」のLINE告知画像'},
-   {src:'assets/tq-report-spread.webp',width:1850,height:1317,caption:'情報誌「学校とICT」｜開催レポート',alt:'「探究的な学びを充実させる授業づくり」の勉強会を紹介する「学校とICT」の見開き'}
+   {src:'assets/tq-report-spread.webp',width:1850,height:1317,caption:'情報誌「学校とICT」｜開催レポート 1見開き目',alt:'「探究的な学びを充実させる授業づくり」の勉強会を紹介する「学校とICT」の見開き'},
+   {src:'assets/tq-report-spread-2.webp',width:2200,height:1567,caption:'情報誌「学校とICT」｜開催レポート 2見開き目',alt:'開催レポート 2見開き目'},
+   {src:'assets/tq-report-spread-3.webp',width:2200,height:1567,caption:'情報誌「学校とICT」｜開催レポート 3見開き目',alt:'開催レポート 3見開き目'},
+   {src:'assets/tq-report-spread-4.webp',width:2200,height:1567,caption:'情報誌「学校とICT」｜開催レポート 4見開き目',alt:'開催レポート 4見開き目'}
   ]
 })-1;
-const workshopFlyerBack={src:'assets/tq-flyer-back.webp',width:1280,height:1811,alt:'告知チラシの裏面・当日プログラム'};
-const workshopReportSpreads=[{src:'assets/tq-report-spread-2.webp',width:2200,height:1567,alt:'開催レポート 2見開き目'},
- {src:'assets/tq-report-spread-3.webp',width:2200,height:1567,alt:'開催レポート 3見開き目'},
- {src:'assets/tq-report-spread-4.webp',width:2200,height:1567,alt:'開催レポート 4見開き目'}];
 const featuredProjects={
-  '探究的な学びを充実させる授業づくり｜公開勉強会':{workshop:true},
   'ダイイチ｜婦人服ブランドのリーフレット':{
     pairs:[
       ['リーフレット A','assets/portfolio-daiichi-1.webp','assets/portfolio-daiichi-2.webp'],
@@ -485,9 +480,6 @@ const featuredProjects={
     ]
   },
   '通信教材「ポピー」｜外表紙の企画・ディレクション':{
-    items:[['assets/popy-6-2019-04.webp','4月号｜ヨーロッパ'],['assets/popy-5-2019-05.webp','5月号｜アメリカ'],['assets/popy-6-2019-06.webp','6月号｜中国']],
-    moreLabel:'ほかの7号・コンペ案を見る',
-    archive:true,
     competition:{src:'assets/popy-6-cover-competition.webp',width:524,height:734,caption:'小学ポピー6年・4月号｜コンペ提出案',alt:'キリンと棒高跳びを題材にした小学ポピー6年4月号の表紙コンペ提出案'}
   }
 };
@@ -514,61 +506,14 @@ function createPairedPreviews(items,pairs){
   if(!host.children.length)return createGallery(items);
   return host;
 }
-function makeCoverFigure(item,label,onActivate=null,actionLabel="拡大表示"){
-  const figure=document.createElement('figure');figure.className='featured-work-figure';
-  const link=document.createElement('a');link.href=item.src;
-  link.setAttribute('aria-label',label+'を'+actionLabel);
-  if(onActivate)link.setAttribute('aria-haspopup','dialog');
-  const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
-  img.width=item.previewWidth||item.width;img.height=item.previewHeight||item.height;
-  img.loading='lazy';img.decoding='async';
-  link.addEventListener('click',e=>{e.preventDefault();if(onActivate)onActivate();else openImage(link.href,img.alt,label)});
-  const caption=document.createElement('figcaption');caption.textContent=label;
-  link.append(img);figure.append(link,caption);return figure;
-}
-function createWorkshopPreview(items){
-  const [flyer,line,report]=items;
-  const host=document.createElement('div');host.className='featured-work-gallery workshop-preview';
-  const top=document.createElement('div');top.className='featured-work-grid';
-  top.append(
-    makeCoverFigure(flyer,'告知チラシ｜クリックで表裏を表示',()=>openImagePair('公開勉強会の告知チラシ',flyer,workshopFlyerBack,true),'表裏とも拡大表示'),
-    makeCoverFigure(line,'LINE｜配信画像')
-  );
-  const reading=makeCoverFigure(report,'情報誌「学校とICT」｜クリックで全4見開きを表示',()=>openWorkshopReport([report,...workshopReportSpreads]),'全4見開きで拡大表示');
-  reading.classList.add('workshop-report-preview');
-  host.append(top,reading);return host;
-}
 function createFeaturedGallery(items,config){
-  if(config.workshop)return createWorkshopPreview(items);
   if(config.pairs)return createPairedPreviews(items,config.pairs);
-  const host=document.createElement('div');host.className='featured-work-gallery';
-  const grid=document.createElement('div');grid.className='featured-work-grid'+(config.archive?' popy-hero-grid':config.items.length===3?' featured-work-grid-three':'');
-  const featured=new Set();
-  for(const [src,label] of config.items){
-    const item=items.find(i=>i.src===src);if(!item)continue;
-    featured.add(src);
-    grid.append(makeCoverFigure(item,label));
-  }
-  if(!featured.size)return createGallery(items);
-  host.append(grid);
-  const additional=items.filter(item=>!featured.has(item.src));
-  if(additional.length){
-    const details=document.createElement('details');details.className='featured-work-more';
-    const summary=document.createElement('summary');summary.textContent=config.moreLabel;details.append(summary);
-    details.addEventListener('toggle',()=>{
-      if(!details.open||details.children.length!==1)return;
-      if(!config.archive){details.append(createGallery(additional));return;}
-      const archive=document.createElement('div');archive.className='popy-archive-grid';
-      archive.append(...additional.map(item=>makeCoverFigure(item,item.caption)));
-      details.append(archive);
-      if(config.competition){
-        const section=document.createElement('section');section.className='popy-competition';
-        const heading=document.createElement('h4');heading.textContent='表紙コンペ提出案';
-        section.append(heading,makeCoverFigure(config.competition,config.competition.caption));
-        details.append(section);
-      }
-    });
-    host.append(details);
+  const host=createGallery(items);
+  if(config.competition){
+    const section=document.createElement('section');section.className='popy-competition';
+    const heading=document.createElement('h4');heading.textContent='表紙コンペ提出案';
+    section.append(heading,createArtworkFigure(config.competition,config.competition.caption,'flyer-pair-item'));
+    host.append(section);
   }
   return host;
 }
@@ -712,10 +657,9 @@ const viewerPair=document.createElement('section');
 viewerPair.className='viewer-pair-content';
 viewerPair.hidden=true;
 viewerCaption.after(viewerPair);
-function openImagePair(name,front,back,isWorkshop=false){
+function openImagePair(name,front,back){
  viewer.classList.remove('viewer-long');
  viewer.classList.add('viewer-pair');
- viewer.classList.toggle('viewer-workshop-pair',isWorkshop);
  viewer.setAttribute('aria-label',name+'の表面と裏面');
  const title=document.createElement('h2');title.textContent=name;
  const grid=document.createElement('div');grid.className='viewer-pair-grid';
@@ -758,7 +702,6 @@ function openPageList(name,items,{numbered=false}={}){
  viewerPair.replaceChildren(title,hint,grid);viewerPair.hidden=false;
  viewer.showModal();viewer.scrollTop=0;document.body.classList.add('viewer-open');
 }
-function openWorkshopReport(spreads){openPageList('「学校とICT」開催レポート',spreads,{numbered:true})}
 function openImage(src,alt,caption,isLong=false){
  viewer.classList.toggle('viewer-long',isLong);
  viewerImage.src=src;viewerImage.alt=alt;viewerCaption.textContent=caption.replace('（上部プレビュー・クリックで全体）','');
@@ -769,7 +712,7 @@ viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()}
 viewer.addEventListener('close',()=>{
  document.body.classList.remove('viewer-open');
  viewerImage.removeAttribute('src');
- viewer.classList.remove('viewer-pair','viewer-report','viewer-workshop-pair');
+ viewer.classList.remove('viewer-pair','viewer-report');
  viewerPair.hidden=true;viewerPair.replaceChildren();
  viewer.setAttribute('aria-label','作品の拡大表示');
 });
