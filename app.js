@@ -577,6 +577,17 @@ usb.logoTool=projects.push({
   details:[],
   images:[{src:'assets/ai-logo.webp',width:1600,height:960,caption:'複数の表紙のロゴをまとめて差し替え（ロゴ・紙面は架空）',alt:'複数の紙面に入った同じロゴを、写真や文字を動かさずに、Pythonで新しいロゴへ一括で差し替える流れを示す図'}]
 })-1;
+// 点数の多い作品で、最初に見せる代表の画像。残りはボタンで開く（createGallery の pick）。
+const featuredImages=[
+  [projects[0],['ict-04','ict-01','ict-07','ict-12']],
+  [projects[1],['line-flyer-scan-2','line-chat','line-2023']],
+  [projects[usb.tankyu],['tq-flyer-front','tq-flyer-back','line-banner-3','tq-report-spread']],
+  [projects[usb.interview],['skysea-interview-1','column-1']],
+  [projects[8],['kldnews-flower-dress','kldnews-navy-tuxedo','kldnews-new-catalog']]
+];
+featuredImages.forEach(([project,names])=>{
+  project.images=project.images.map(item=>names.includes(item.src.slice(7,-5))?{...item,pick:true}:item);
+});
 const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,{heading:"他媒体との連携",cross:true},usb.hapyo,usb.tankyu,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,usb.logoTool,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
