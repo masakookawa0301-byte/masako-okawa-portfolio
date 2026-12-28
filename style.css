@@ -469,3 +469,8 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 /* Transparent artwork stays on white in the dark enlarged view. */
 #image-viewer img{background:#fff}
 #image-viewer #viewer-image[src$="exit-10th-anniversary.png"]{box-sizing:content-box;padding:32px}
+
+/* 折りたたみ：残りの作品を開くボタン */
+.flyer-pair-item[hidden]{display:none}
+.flyer-more:after{content:'＋'}
+.flyer-more[aria-expanded=true]:after{content:'−'}
