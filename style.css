@@ -492,5 +492,4 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .card-arrow:disabled{opacity:.35;cursor:default}
 .card-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .flyer-all-gallery>.is-tall-type{grid-column:span 3}
-@media(min-width:651px){.flyer-all-gallery>.is-tall-type{grid-column:4/span 3;grid-row:2/span 2}}
 @media(max-width:650px){.flyer-all-gallery>.is-tall-type{grid-column:1/-1}}
