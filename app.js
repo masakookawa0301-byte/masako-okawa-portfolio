@@ -23,9 +23,9 @@ projects[4].images=[{"src": "assets/taras-boulba-cjm-1.webp", "caption": "関心
 
 function itemRatio(item){return (item.previewHeight||item.height||1600)/(item.previewWidth||item.width||1132)}
 const isLongArtwork=item=>(item.height||1600)/(item.width||1132)>3;
-function createArtworkFigure(item,label,className){
+function createArtworkFigure(item,label,className,openAll){
   const figure=document.createElement('figure');figure.className=className;
-  const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',item.caption+'を拡大表示');
+  const link=document.createElement('a');link.href=item.src;link.setAttribute('aria-label',item.caption+(openAll?'を拡大（この作品の全画像を並べて表示）':'を拡大表示'));
   const img=document.createElement('img');img.src=item.previewSrc||item.src;img.alt=item.alt;
   img.width=item.previewWidth||item.width||1132;img.height=item.previewHeight||item.height||1600;img.decoding='async';img.loading='lazy';
   link.append(img);
@@ -42,11 +42,12 @@ function createArtworkFigure(item,label,className){
   link.addEventListener('click',event=>{
     event.preventDefault();
     if(item.pages)openPageList(item.caption.replace('（見開き）',''),item.pages,{numbered:true});
+    else if(openAll)openAll();
     else openImage(link.href,img.alt,label,isLongArtwork(item));
   });
   figure.append(link,caption);return figure;
 }
-// 複数点の作品は、切り替えなしで全点を並べる。3点以上は縦長3列・横長2列（スマホは縦長2列・横長1列）。
+// 複数点の作品は、切り替えなしで全点を並べ、どれを押しても全点を並べた拡大表示を開く（記事の中面を持つ作品は記事ごとに開く）。3点以上は縦長3列・横長2列（スマホは縦長2列・横長1列）。
 function createGallery(items,title='',allLabel=''){
   const gallery=document.createElement('div');gallery.className='flyer-gallery';
   if(items.length===1){
@@ -58,8 +59,10 @@ function createGallery(items,title='',allLabel=''){
     gallery.classList.add('flyer-pair-gallery');
     if(items.every(item=>itemRatio(item)>1))gallery.classList.add('is-portrait-pair');
   }else gallery.classList.add('flyer-all-gallery');
+  const hasPages=items.some(item=>item.pages);
   items.forEach((item,index)=>{
-    const figure=createArtworkFigure(item,(index+1)+' / '+items.length+'　'+item.caption,'flyer-pair-item');
+    const openAll=hasPages?undefined:()=>openWork(title||'作品画像',items,index);
+    const figure=createArtworkFigure(item,(index+1)+' / '+items.length+'　'+item.caption,'flyer-pair-item',openAll);
     if(itemRatio(item)<.84)figure.classList.add('is-wide');
     if(isLongArtwork(item))figure.classList.add('is-long');
     gallery.append(figure);
@@ -483,7 +486,7 @@ const featuredProjects={
     competition:{src:'assets/popy-6-cover-competition.webp',width:524,height:734,caption:'小学ポピー6年・4月号｜コンペ提出案',alt:'キリンと棒高跳びを題材にした小学ポピー6年4月号の表紙コンペ提出案'}
   }
 };
-function createPairedPreviews(items,pairs){
+function createPairedPreviews(items,pairs,title){
   const host=document.createElement('div');host.className='featured-work-gallery';
   for(const [name,frontPath,backPath] of pairs){
     const front=items.find(i=>i.src===frontPath),back=items.find(i=>i.src===backPath);
@@ -498,17 +501,17 @@ function createPairedPreviews(items,pairs){
       const caption=document.createElement('figcaption');const label=document.createElement('strong');label.textContent=side;caption.append(label);
       const button=document.createElement('button');button.type='button';button.className='paired-preview-button';
       button.setAttribute('aria-label',name+'の'+side+'を拡大（表裏を並べて表示）');button.setAttribute('aria-haspopup','dialog');
-      button.append(img);button.addEventListener('click',()=>openImagePair(name,front,back));figure.append(button);
+      button.append(img);button.addEventListener('click',()=>openWork(name,[{...front,caption:'表面'},{...back,caption:'裏面'}]));figure.append(button);
       figure.append(caption);grid.append(figure);
     }
     row.append(title,grid);host.append(row);
   }
-  if(!host.children.length)return createGallery(items);
+  if(!host.children.length)return createGallery(items,title);
   return host;
 }
-function createFeaturedGallery(items,config){
-  if(config.pairs)return createPairedPreviews(items,config.pairs);
-  const host=createGallery(items);
+function createFeaturedGallery(items,config,title){
+  if(config.pairs)return createPairedPreviews(items,config.pairs,title);
+  const host=createGallery(items,title);
   if(config.competition){
     const section=document.createElement('section');section.className='popy-competition';
     const heading=document.createElement('h4');heading.textContent='表紙コンペ提出案';
@@ -617,7 +620,7 @@ function showView(view,{resetScroll=false}={}){
         image.append(li);});
     }else if(project.images){
       const featured=featuredProjects[project.title];
-      image=featured?createFeaturedGallery(project.images,featured):createGallery(project.images,project.title,project.allLabel);
+      image=featured?createFeaturedGallery(project.images,featured,project.title):createGallery(project.images,project.title,project.allLabel);
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }
@@ -631,7 +634,7 @@ function showView(view,{resetScroll=false}={}){
       const row=document.createElement('p');row.append(link);article.insertBefore(row,image);
     }
     if(project.samples){const grid=document.createElement('div');grid.className='sample-grid';const label=document.createElement('p');label.className='sample-label';label.textContent='制作した投稿画像';
-      project.samples.forEach(item=>{const f=document.createElement('figure');const a=document.createElement('a');a.href=item.src;a.setAttribute('aria-label',item.caption+'を拡大表示');const im=document.createElement('img');im.src=item.src;im.alt=item.alt;im.width=800;im.height=800;im.loading='lazy';a.append(im);a.addEventListener('click',e=>{e.preventDefault();openImage(a.href,im.alt,item.caption)});const c=document.createElement('figcaption');c.textContent=item.caption;f.append(a,c);grid.append(f)});
+      project.samples.forEach((item,index)=>{const f=document.createElement('figure');const a=document.createElement('a');a.href=item.src;a.setAttribute('aria-label',item.caption+'を拡大表示');const im=document.createElement('img');im.src=item.src;im.alt=item.alt;im.width=800;im.height=800;im.loading='lazy';a.append(im);a.addEventListener('click',e=>{e.preventDefault();openWork('制作した投稿画像',project.samples.map(sample=>({...sample,width:800,height:800})),index)});const c=document.createElement('figcaption');c.textContent=item.caption;f.append(a,c);grid.append(f)});
       article.append(label,grid);}
     if(project.video){const vf=document.createElement('figure');vf.className='flyer-main project-video';const video=document.createElement('video');video.src=project.video.src;video.poster=project.video.poster;video.width=project.video.width;video.height=project.video.height;video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',project.video.label);const vc=document.createElement('figcaption');vc.textContent=project.video.caption;vf.append(video,vc);article.append(vf);}
     const target=crossSection&&(index===usb.hapyo||index===usb.tankyu)?crossSection:content;
@@ -657,29 +660,18 @@ const viewerPair=document.createElement('section');
 viewerPair.className='viewer-pair-content';
 viewerPair.hidden=true;
 viewerCaption.after(viewerPair);
-function openImagePair(name,front,back){
+// 作品の全画像を1画面に並べて開く。押した画像が下のほうにあるときは、そこまで送る。
+function openWork(name,items,start=0){openPageList(name,items,{work:true,start})}
+function openPageList(name,items,{numbered=false,work=false,start=0}={}){
  viewer.classList.remove('viewer-long');
- viewer.classList.add('viewer-pair');
- viewer.setAttribute('aria-label',name+'の表面と裏面');
- const title=document.createElement('h2');title.textContent=name;
- const grid=document.createElement('div');grid.className='viewer-pair-grid';
- for(const [label,item] of [['表面',front],['裏面',back]]){
-   const figure=document.createElement('figure');
-   const caption=document.createElement('figcaption');caption.textContent=label;
-   const img=document.createElement('img');img.src=item.src;img.alt=item.alt;img.width=item.width;img.height=item.height;img.decoding='async';
-   figure.append(caption,img);grid.append(figure);
- }
- viewerPair.replaceChildren(title,grid);viewerPair.hidden=false;
- viewer.showModal();viewer.scrollTop=0;document.body.classList.add('viewer-open');
-}
-function openPageList(name,items,{numbered=false}={}){
- viewer.classList.remove('viewer-long');
- viewer.classList.add('viewer-pair','viewer-report');
+ viewer.classList.add('viewer-pair','viewer-report');viewer.classList.toggle('viewer-work',work);
  viewer.setAttribute('aria-label',name+'（全'+items.length+'点）');
  const title=document.createElement('h2');title.textContent=name;
  const grid=document.createElement('div');grid.className='viewer-pair-grid viewer-report-grid';
+ if(work&&items.length===2&&items.every(item=>itemRatio(item)>1))grid.classList.add('is-portrait-pair');
  items.forEach((item,i)=>{
    const figure=document.createElement('figure');
+   if(work&&(items.length===2||itemRatio(item)<.84))figure.classList.add('is-wide');
    const caption=document.createElement('figcaption');caption.textContent=(i+1)+' / '+items.length+(numbered?' 見開き':'　'+(item.caption||''));
    const img=document.createElement('img');img.src=item.src;img.alt=item.alt;
    img.width=item.width;img.height=item.height;img.decoding='async';
@@ -690,7 +682,7 @@ function openPageList(name,items,{numbered=false}={}){
    zoom.addEventListener('click',event=>{
      const box=zoom.getBoundingClientRect();
      const x=event.detail?(event.clientX-box.left)/box.width:0,y=event.detail?(event.clientY-box.top)/box.height:0;
-     const zoomed=scroller.classList.toggle('is-zoomed');zoom.setAttribute('aria-pressed',String(zoomed));
+     const zoomed=scroller.classList.toggle('is-zoomed');figure.classList.toggle('is-zoomed',zoomed);zoom.setAttribute('aria-pressed',String(zoomed));
      const after=zoom.getBoundingClientRect();
      scroller.scrollLeft=x*after.width-scroller.clientWidth/2;
      if(event.detail)viewer.scrollTop+=after.top+y*after.height-event.clientY;
@@ -698,9 +690,13 @@ function openPageList(name,items,{numbered=false}={}){
    const scroller=document.createElement('div');scroller.className='viewer-page-scroll';scroller.append(zoom);
    figure.append(caption,scroller);grid.append(figure);
  });
- const hint=document.createElement('p');hint.className='viewer-page-hint';hint.textContent='ページを押すと拡大、もう一度押すと元に戻ります。';
+ const hint=document.createElement('p');hint.className='viewer-page-hint';hint.textContent=(work?'画像':'ページ')+'を押すと拡大、もう一度押すと元に戻ります。';
  viewerPair.replaceChildren(title,hint,grid);viewerPair.hidden=false;
  viewer.showModal();viewer.scrollTop=0;document.body.classList.add('viewer-open');
+ if(start){
+   const box=grid.children[start].getBoundingClientRect();
+   if(box.bottom>viewer.clientHeight)viewer.scrollTop=box.top-70;
+ }
 }
 function openImage(src,alt,caption,isLong=false){
  viewer.classList.toggle('viewer-long',isLong);
@@ -712,7 +708,7 @@ viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()}
 viewer.addEventListener('close',()=>{
  document.body.classList.remove('viewer-open');
  viewerImage.removeAttribute('src');
- viewer.classList.remove('viewer-pair','viewer-report');
+ viewer.classList.remove('viewer-pair','viewer-report','viewer-work');
  viewerPair.hidden=true;viewerPair.replaceChildren();
  viewer.setAttribute('aria-label','作品の拡大表示');
 });

@@ -398,6 +398,15 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 #image-viewer.viewer-report .viewer-pair-content{width:min(100%,1120px)}
 #image-viewer.viewer-report .viewer-report-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 #image-viewer.viewer-report .viewer-report-grid img{max-height:none}
+/* 作品の全画像を一度に並べる拡大表示。縦長3列・横長2列、縦長の両面は2枚が1画面に収まる幅にする。 */
+#image-viewer.viewer-work .viewer-pair-content{width:min(100%,1440px)}
+#image-viewer.viewer-work .viewer-report-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;align-items:start}
+#image-viewer.viewer-work .viewer-report-grid.is-portrait-pair{max-width:max(560px,calc((100dvh - 210px)*1.414 + 20px));margin-inline:auto}
+#image-viewer.viewer-work figure{display:flex;flex-direction:column-reverse;grid-column:span 2}
+#image-viewer.viewer-work figure.is-wide{grid-column:span 3}
+#image-viewer.viewer-work figcaption{margin:9px 0 0;font-weight:400;line-height:1.6}
+@media(min-width:651px){#image-viewer.viewer-work figure.is-zoomed{grid-column:1/-1}#image-viewer.viewer-work .is-zoomed .viewer-page-zoom{width:100%}}
+@media(max-width:650px){#image-viewer.viewer-work .viewer-report-grid>figure{grid-column:1/-1}}
 
 /* 複数点の作品は、切り替えなしで全点を並べる */
 .flyer-view-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:10px 16px;border:1px solid #c9d6ef;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
