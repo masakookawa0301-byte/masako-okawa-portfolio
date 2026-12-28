@@ -469,3 +469,28 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 /* Transparent artwork stays on white in the dark enlarged view. */
 #image-viewer img{background:#fff}
 #image-viewer #viewer-image[src$="exit-10th-anniversary.png"]{box-sizing:content-box;padding:32px}
+
+/* 折りたたみ：残りの作品を開くボタン */
+.flyer-pair-item[hidden]{display:none}
+.flyer-more:after{content:'＋'}
+.flyer-more[aria-expanded=true]:after{content:'−'}
+
+/* LINE配信：カードタイプは横にスライド、縦長タイプは1枚で見せる */
+.project .flyer-pair-item .line-type{display:inline-block;margin:0 0 10px;padding:4px 13px;border-radius:999px;background:#e6edfb;color:var(--ink);font-size:12px;font-weight:700;line-height:1.6;max-width:none}
+.card-frame{overflow:hidden;border-radius:14px;background:#e4eaf6}
+.card-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:14px 14px 4px;scrollbar-width:none}
+.card-track::-webkit-scrollbar{display:none}
+.card-track:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:14px}
+.card-track a{flex:0 0 78%;scroll-snap-align:start}
+.card-track a:after{display:none}
+.flyer-pair-item .card-track img{box-shadow:none}
+.card-bar{display:flex;align-items:center;gap:8px;padding:6px 14px 12px;color:var(--ink);font-size:12px}
+.card-hint{font-weight:700}
+.card-hint:after{content:' →'}
+.card-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.card-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0 0 3px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.card-arrow:disabled{opacity:.35;cursor:default}
+.card-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.flyer-all-gallery>.is-tall-type{grid-column:span 3}
+@media(min-width:651px){.flyer-all-gallery>.is-tall-type{grid-column:4/span 3;grid-row:2/span 2}}
+@media(max-width:650px){.flyer-all-gallery>.is-tall-type{grid-column:1/-1}}
