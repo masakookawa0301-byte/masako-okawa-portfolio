@@ -475,21 +475,25 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .flyer-more:after{content:'＋'}
 .flyer-more[aria-expanded=true]:after{content:'−'}
 
-/* LINE配信：カードタイプは横にスライド、縦長タイプは1枚で見せる */
-.project .flyer-pair-item .line-type{display:inline-block;margin:0 0 10px;padding:4px 13px;border-radius:999px;background:#e6edfb;color:var(--ink);font-size:12px;font-weight:700;line-height:1.6;max-width:none}
+/* LINE配信の一覧：大きさのちがう画像を、同じ大きさの枠にそろえる */
+.is-tile a{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#e7edf8}
+.is-tile a img{height:100%;object-fit:contain;box-shadow:none}
+.is-tile.is-wide a{aspect-ratio:166/129;background:#f6f8fa;box-shadow:0 4px 16px rgba(30,45,70,.12)}
+.is-tile a.is-stack{display:flex;flex-direction:column;gap:6px;padding:6px}
+.is-tile a.is-stack img{height:auto;flex:none}
+.tile-count{position:absolute;left:8px;bottom:8px;padding:3px 11px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6}
+/* 拡大表示の中のカードタイプ：横に並べ、入りきらないときは右へスライド */
+#image-viewer.viewer-work .viewer-report-grid>.is-cards{grid-column:1/-1}
 .card-frame{overflow:hidden;border-radius:14px;background:#e4eaf6}
-.card-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:14px 14px 4px;scrollbar-width:none}
+.card-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:14px;scrollbar-width:none}
 .card-track::-webkit-scrollbar{display:none}
 .card-track:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:14px}
-.card-track a{flex:0 0 78%;scroll-snap-align:start}
-.card-track a:after{display:none}
-.flyer-pair-item .card-track img{box-shadow:none}
-.card-bar{display:flex;align-items:center;gap:8px;padding:6px 14px 12px;color:var(--ink);font-size:12px}
+#image-viewer.viewer-work .card-track img{flex:0 0 min(78%,380px);width:min(78%,380px);height:auto;align-self:flex-start;scroll-snap-align:start;box-shadow:none}
+.card-bar{display:flex;align-items:center;gap:8px;padding:0 14px 12px;color:var(--ink);font-size:12px}
+.card-bar[hidden]{display:none}
 .card-hint{font-weight:700}
 .card-hint:after{content:' →'}
 .card-count{margin-left:auto;font-variant-numeric:tabular-nums}
 .card-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0 0 3px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .card-arrow:disabled{opacity:.35;cursor:default}
 .card-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.flyer-all-gallery>.is-tall-type{grid-column:span 3}
-@media(max-width:650px){.flyer-all-gallery>.is-tall-type{grid-column:1/-1}}

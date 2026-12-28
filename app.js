@@ -48,15 +48,13 @@ function createArtworkFigure(item,label,className,openAll){
   figure.append(link,caption);return figure;
 }
 // 複数点の作品は、切り替えなしで全点を並べ（点数が多い作品は代表のみ表示し、残りは折りたたむ）、どれを押しても全点を並べた拡大表示を開く（記事の中面を持つ作品は記事ごとに開く）。3点以上は縦長3列・横長2列（スマホは縦長2列・横長1列）。
-// カードタイプのLINE配信：実際と同じように、右へスライドしてカードをめくる。
-function createSlider(item,openAt){
-  const figure=document.createElement('figure');figure.className='flyer-pair-item is-wide card-slider';
+// カードタイプのLINE配信：拡大表示では、実際と同じように右へスライドしてカードをめくる。画面に全部入るときは並べるだけ。
+function createSlider(item){
   const frame=document.createElement('div');frame.className='card-frame';
-  const track=document.createElement('div');track.className='card-track';track.tabIndex=0;track.setAttribute('role','group');track.setAttribute('aria-label',item.caption+'。横にスライドするカード'+item.slides.length+'枚');
-  item.slides.forEach((slide,i)=>{
-    const link=document.createElement('a');link.href=slide.src;link.draggable=false;link.setAttribute('aria-label',slide.caption+'を拡大（この作品の全画像を並べて表示）');
+  const track=document.createElement('div');track.className='card-track';track.tabIndex=0;track.setAttribute('role','group');track.setAttribute('aria-label',item.caption+'。横に並ぶ画像'+item.slides.length+'枚');
+  item.slides.forEach(slide=>{
     const img=document.createElement('img');img.src=slide.src;img.alt=slide.alt;img.width=slide.width;img.height=slide.height;img.decoding='async';img.loading='lazy';img.draggable=false;
-    link.append(img);link.addEventListener('click',event=>{event.preventDefault();openAt(i)});track.append(link);
+    track.append(img);
   });
   const bar=document.createElement('div');bar.className='card-bar';
   const hint=document.createElement('span');hint.className='card-hint';hint.textContent='右へスライド';
@@ -68,16 +66,25 @@ function createSlider(item,openAt){
   const [prev,next]=[['前のカードへ','‹',-1],['次のカードへ','›',1]].map(([label,mark,by])=>{
     const button=document.createElement('button');button.type='button';button.className='card-arrow';button.setAttribute('aria-label',label);button.textContent=mark;button.addEventListener('click',()=>move(by));return button;
   });
-  const update=()=>{const i=current();count.textContent=(i+1)+' / '+item.slides.length;prev.disabled=i===0;next.disabled=i===item.slides.length-1};
+  const update=()=>{bar.hidden=max()<=2;const i=current();count.textContent=(i+1)+' / '+item.slides.length;prev.disabled=i===0;next.disabled=i===item.slides.length-1};
   track.addEventListener('scroll',update,{passive:true});
+  new ResizeObserver(update).observe(track);
   bar.append(hint,count,prev,next);frame.append(track,bar);
-  const caption=document.createElement('figcaption');caption.textContent=item.caption;
-  figure.append(createTypeBadge(item.badge),frame,caption);
-  count.textContent='1 / '+item.slides.length;prev.disabled=true;
+  return frame;
+}
+// 大きさのちがう画像を同じ大きさの枠にそろえた一覧用のサムネイル。複数枚の配信は、枠の中に重ねて枚数を示す。
+function createTile(item,openAll){
+  const slides=item.slides;
+  const figure=createArtworkFigure(slides?{...slides[0],caption:item.caption}:item,item.caption,'flyer-pair-item is-tile'+(item.compare?' is-wide':''),openAll);
+  if(slides){
+    const link=figure.querySelector('a');
+    slides.slice(1,2).forEach(slide=>{const img=document.createElement('img');img.src=slide.src;img.alt='';img.width=slide.width;img.height=slide.height;img.decoding='async';img.loading='lazy';link.append(img)});
+    link.classList.add('is-stack');
+    const badge=document.createElement('span');badge.className='tile-count';badge.textContent=item.badge;link.append(badge);
+  }
   return figure;
 }
-function createTypeBadge(text){const badge=document.createElement('p');badge.className='line-type';badge.textContent=text;return badge}
-function createGallery(items,title='',allLabel=''){
+function createGallery(items,title='',allLabel='',tiles=false){
   const gallery=document.createElement('div');gallery.className='flyer-gallery';
   if(items.length===1){
     const [item]=items,figure=createArtworkFigure(item,item.caption,'flyer-main'),img=figure.querySelector('img');
@@ -90,14 +97,11 @@ function createGallery(items,title='',allLabel=''){
   }else gallery.classList.add('flyer-all-gallery');
   const hasPages=items.some(item=>item.pages);
   const folds=items.some(item=>item.pick),rest=[];
-  const works=items.flatMap(item=>item.slides||[item]);
   items.forEach((item,index)=>{
-    const openAt=i=>openWork(title||'作品画像',works,works.indexOf(item.slides?item.slides[i]:item));
-    const openAll=hasPages?undefined:()=>openAt(0);
-    const figure=item.slides?createSlider(item,openAt):createArtworkFigure(item,(folds?'':(index+1)+' / '+items.length+'　')+item.caption,'flyer-pair-item',openAll);
-    if(item.badge&&!item.slides){figure.classList.add('is-tall-type');figure.prepend(createTypeBadge(item.badge));}
-    if(!item.slides&&itemRatio(item)<.84)figure.classList.add('is-wide');
-    if(!item.slides&&isLongArtwork(item))figure.classList.add('is-long');
+    const openAll=hasPages?undefined:()=>openWork(title||'作品画像',items,index);
+    const figure=tiles?createTile(item,openAll):createArtworkFigure(item,(folds?'':(index+1)+' / '+items.length+'　')+item.caption,'flyer-pair-item',openAll);
+    if(!tiles&&itemRatio(item)<.84)figure.classList.add('is-wide');
+    if(!tiles&&isLongArtwork(item))figure.classList.add('is-long');
     if(folds&&!item.pick){figure.hidden=true;rest.push(figure);}
     gallery.append(figure);
   });
@@ -424,7 +428,7 @@ projects[0].title='「学校とICT」｜SKYMENU導入校・教育委員会向け
 projects[0].description='学習活動ソフトウェア「SKYMENU」を導入している教育委員会・学校に無料で届ける、ICT活用教育の情報誌（偶数月発行）。文部科学省への取材記事や有識者インタビュー、全国の学校の実践事例などを掲載しています。レイアウト〜印刷までの進行管理を担当しました。';
 projects[0].details=[['TEAM','ライターを含む約7名の制作チームで、取材記事の執筆から校正、進行管理までを分担しています。']];
 const usb={};
-usb.line=projects.push({"title": "SKYMENU Cloud LINE公式アカウント｜配信画像・バナー", "description": "SKYMENU CloudのLINE公式アカウントで教員向けに配信した画像。オンラインセミナーや勉強会の告知、実践事例、発表ノート教材、活用術の紹介などです。", "images": [{"pick": true, "src": "assets/line-community-before-after.webp", "clicks": "約240件 → 300件以上", "width": 1660, "height": 890, "caption": "発表ノート教材の活用事例告知（左：改善前／右：改善後）", "alt": "LINEの活用事例告知の比較。改善前は活用事例の紹介、改善後は先生方が投稿した発表ノート教材の具体例を掲載"}, {"pick": true, "src": "assets/line-before-after.webp", "clicks": "従来の目安 約120〜140件 → 248件", "width": 1660, "height": 1290, "caption": "オンラインセミナー告知の改善（左：改善前／右：改善後）", "alt": "LINEのオンラインセミナー告知画像の改善前と改善後の比較。改善後は体験できる内容に加え、無料・途中入退室OKなどの参加条件を示している"}, {"pick": true, "badge": "縦長タイプ", "src": "assets/line-mykatsuyo-tall.webp", "width": 900, "height": 1520, "caption": "「マイ活用」テーマ：「背景画像の設定」の活用（改善後）", "alt": "LINE公式アカウントの配信画像：コミュニティサイト「マイ活用」の紹介。2つの事例を縦長の1枚で見せている"}, {"pick": true, "badge": "カードタイプ", "caption": "「マイ活用」テーマ：グループフォルダ（改善前）", "slides": [{"src": "assets/line-card-folder-1.webp", "width": 780, "height": 701, "caption": "グループフォルダ「写真を保存し、クラスで共有」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「写真を保存し、クラスで共有」"}, {"src": "assets/line-card-folder-2.webp", "width": 780, "height": 701, "caption": "グループフォルダ「課題や資料を保存 ペーパレスへ」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「課題や資料を保存 ペーパレスへ」"}, {"src": "assets/line-card-folder-3.webp", "width": 780, "height": 701, "caption": "グループフォルダ「自主勉強ノートを共有」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「自主勉強ノートを共有」"}]}, {"src": "assets/line-mindsheet.webp", "width": 900, "height": 1306, "caption": "新機能「マインドシート」の紹介", "alt": "LINE公式アカウントの配信画像：新機能「マインドシート」の紹介"}, {"src": "assets/line-annual-update.webp", "width": 900, "height": 1074, "caption": "年次更新の操作ガイド・説明動画の案内", "alt": "LINE公式アカウントの配信画像：年次更新の操作ガイド・説明動画の案内"}, {"src": "assets/line-seminar-schedule.webp", "width": 900, "height": 969, "caption": "2025年度のセミナー日程と3月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：2025年度のセミナー日程と3月のオンラインセミナー告知"}, {"src": "assets/line-banner-3.webp", "width": 900, "height": 1229, "caption": "オンライン勉強会「探究的な学びを充実させる授業づくり」", "alt": "LINE公式アカウントの配信画像：オンライン勉強会「探究的な学びを充実させる授業づくり」"}, {"src": "assets/line-summer-ideas.webp", "width": 900, "height": 1262, "caption": "夏休みまでの活用アイデア3選", "alt": "LINE公式アカウントの配信画像：夏休みまでの活用アイデア3選"}, {"src": "assets/line-seminar-june.webp", "width": 900, "height": 1353, "caption": "6月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：6月のオンラインセミナー告知"}, {"src": "assets/line-msg-02.webp", "width": 900, "height": 1326, "caption": "EDIX東京 校務用スマートフォン整備の相談案内", "alt": "LINE公式アカウントの配信画像：EDIX東京 校務用スマートフォン整備の相談案内"}, {"src": "assets/line-msg-01.webp", "width": 682, "height": 1008, "caption": "EDIX東京 講演の案内", "alt": "LINE公式アカウントの配信画像：EDIX東京 講演の案内"}, {"src": "assets/line-msg-04.webp", "width": 682, "height": 1031, "caption": "オンライン座談会「校内研修のリ・デザイン」", "alt": "LINE公式アカウントの配信画像：オンライン座談会「校内研修のリ・デザイン」"}, {"src": "assets/line-msg-10.webp", "width": 682, "height": 957, "caption": "オンラインセミナー「はじめてのSKYMENU」", "alt": "LINE公式アカウントの配信画像：オンラインセミナー「はじめてのSKYMENU」"}, {"src": "assets/line-msg-08.webp", "width": 682, "height": 860, "caption": "ITスキル・リテラシー教材の案内", "alt": "LINE公式アカウントの配信画像：ITスキル・リテラシー教材の案内"}, {"src": "assets/line-msg-06.webp", "width": 682, "height": 852, "caption": "11・12月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：11・12月のオンラインセミナー告知"}, {"src": "assets/line-msg-09.webp", "width": 682, "height": 682, "caption": "活用事例の投稿募集", "alt": "LINE公式アカウントの配信画像：活用事例の投稿募集"}, {"src": "assets/line-msg-07.webp", "width": 900, "height": 918, "caption": "校内研修 投稿大公開", "alt": "LINE公式アカウントの配信画像：校内研修 投稿大公開"}, {"src": "assets/line-banner-1.webp", "width": 900, "height": 900, "caption": "実践事例の紹介（千葉県松戸市立上本郷第二小学校）", "alt": "LINE公式アカウントの配信画像：実践事例の紹介（千葉県松戸市立上本郷第二小学校）"}, {"src": "assets/line-case-saginuma.webp", "width": 1140, "height": 711, "caption": "実践事例の紹介（千葉県習志野市立鷺沼小学校）", "alt": "LINE公式アカウントの配信画像：導入5分で、ねらいを意識させる［発表ノート］教材"}, {"src": "assets/line-case-sugaya.webp", "width": 1140, "height": 647, "caption": "実践事例の紹介（茨城県ばら野学園 那珂市立菅谷西小学校）", "alt": "LINE公式アカウントの配信画像：「伝える」手段を選択できる1年生に"}, {"badge": "カードタイプ", "caption": "10・11月のオンラインセミナー告知", "slides": [{"src": "assets/line-card-seminar-1.webp", "width": 780, "height": 1028, "caption": "10・11月セミナーの開催案内", "alt": "LINE公式アカウントの配信画像：10・11月セミナーの開催案内"}, {"src": "assets/line-card-seminar-2.webp", "width": 780, "height": 1028, "caption": "「思考テンプレートで意見を整理しよう！」", "alt": "LINE公式アカウントの配信画像：「思考テンプレートで意見を整理しよう！」"}, {"src": "assets/line-card-seminar-3.webp", "width": 780, "height": 1028, "caption": "「効率よく教材を作ろう！」", "alt": "LINE公式アカウントの配信画像：「効率よく教材を作ろう！」"}, {"src": "assets/line-card-seminar-4.webp", "width": 780, "height": 1028, "caption": "「ライブ公開提出箱の操作方法を解説！」", "alt": "LINE公式アカウントの配信画像：「ライブ公開提出箱の操作方法を解説！」"}]}, {"badge": "カードタイプ", "caption": "「先生教えて！」に届いた質問と先生方のコメント", "slides": [{"src": "assets/line-card-teacher-1.webp", "width": 780, "height": 701, "caption": "「先生教えて！」質問「三角形の敷き詰め教材を作成する方法は？」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」質問「三角形の敷き詰め教材を作成する方法は？」"}, {"src": "assets/line-card-teacher-2.webp", "width": 780, "height": 701, "caption": "「先生教えて！」コメント「図形のしき詰め教材を作りました！」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」コメント「図形のしき詰め教材を作りました！」"}, {"src": "assets/line-card-teacher-3.webp", "width": 780, "height": 701, "caption": "「先生教えて！」コメント「パワーポイントで作成できます！」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」コメント「パワーポイントで作成できます！」"}]}], "details": []})-1;
+usb.line=projects.push({"title": "SKYMENU Cloud LINE公式アカウント｜配信画像・バナー", "description": "SKYMENU CloudのLINE公式アカウントで教員向けに配信した画像。オンラインセミナーや勉強会の告知、実践事例、発表ノート教材、活用術の紹介などです。", "images": [{"src": "assets/line-community-before-after.webp", "clicks": "約240件 → 300件以上", "width": 1660, "height": 890, "caption": "発表ノート教材の活用事例告知（左：改善前／右：改善後）", "alt": "LINEの活用事例告知の比較。改善前は活用事例の紹介、改善後は先生方が投稿した発表ノート教材の具体例を掲載", "pick": true, "compare": true}, {"src": "assets/line-before-after.webp", "clicks": "従来の目安 約120〜140件 → 248件", "width": 1660, "height": 1290, "caption": "オンラインセミナー告知の改善（左：改善前／右：改善後）", "alt": "LINEのオンラインセミナー告知画像の改善前と改善後の比較。改善後は体験できる内容に加え、無料・途中入退室OKなどの参加条件を示している", "pick": true, "compare": true}, {"src": "assets/line-mykatsuyo-tall.webp", "width": 900, "height": 1520, "caption": "「マイ活用」テーマ：「背景画像の設定」の活用（改善後）", "alt": "LINE公式アカウントの配信画像：コミュニティサイト「マイ活用」の紹介。2つの事例を縦長の1枚で見せている", "pick": true}, {"caption": "「マイ活用」テーマ：グループフォルダ（改善前）", "slides": [{"src": "assets/line-card-folder-1.webp", "width": 780, "height": 701, "caption": "グループフォルダ「写真を保存し、クラスで共有」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「写真を保存し、クラスで共有」"}, {"src": "assets/line-card-folder-2.webp", "width": 780, "height": 701, "caption": "グループフォルダ「課題や資料を保存 ペーパレスへ」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「課題や資料を保存 ペーパレスへ」"}, {"src": "assets/line-card-folder-3.webp", "width": 780, "height": 701, "caption": "グループフォルダ「自主勉強ノートを共有」", "alt": "LINE公式アカウントの配信画像：グループフォルダ「自主勉強ノートを共有」"}], "badge": "カード3枚", "pick": true}, {"src": "assets/line-mindsheet.webp", "width": 900, "height": 1306, "caption": "新機能「マインドシート」の紹介", "alt": "LINE公式アカウントの配信画像：新機能「マインドシート」の紹介", "pick": true}, {"src": "assets/line-summer-ideas.webp", "width": 900, "height": 1262, "caption": "夏休みまでの活用アイデア3選", "alt": "LINE公式アカウントの配信画像：夏休みまでの活用アイデア3選", "pick": true}, {"src": "assets/line-seminar-june.webp", "width": 900, "height": 1353, "caption": "6月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：6月のオンラインセミナー告知", "pick": true}, {"src": "assets/line-msg-10.webp", "width": 682, "height": 957, "caption": "オンラインセミナー「はじめてのSKYMENU」", "alt": "LINE公式アカウントの配信画像：オンラインセミナー「はじめてのSKYMENU」", "pick": true}, {"src": "assets/line-annual-update.webp", "width": 900, "height": 1074, "caption": "年次更新の操作ガイド・説明動画の案内", "alt": "LINE公式アカウントの配信画像：年次更新の操作ガイド・説明動画の案内"}, {"src": "assets/line-seminar-schedule.webp", "width": 900, "height": 969, "caption": "2025年度のセミナー日程と3月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：2025年度のセミナー日程と3月のオンラインセミナー告知"}, {"src": "assets/line-banner-3.webp", "width": 900, "height": 1229, "caption": "オンライン勉強会「探究的な学びを充実させる授業づくり」", "alt": "LINE公式アカウントの配信画像：オンライン勉強会「探究的な学びを充実させる授業づくり」"}, {"src": "assets/line-msg-02.webp", "width": 900, "height": 1326, "caption": "EDIX東京 校務用スマートフォン整備の相談案内", "alt": "LINE公式アカウントの配信画像：EDIX東京 校務用スマートフォン整備の相談案内"}, {"src": "assets/line-msg-01.webp", "width": 682, "height": 1008, "caption": "EDIX東京 講演の案内", "alt": "LINE公式アカウントの配信画像：EDIX東京 講演の案内"}, {"src": "assets/line-msg-04.webp", "width": 682, "height": 1031, "caption": "オンライン座談会「校内研修のリ・デザイン」", "alt": "LINE公式アカウントの配信画像：オンライン座談会「校内研修のリ・デザイン」"}, {"src": "assets/line-msg-08.webp", "width": 682, "height": 860, "caption": "ITスキル・リテラシー教材の案内", "alt": "LINE公式アカウントの配信画像：ITスキル・リテラシー教材の案内"}, {"src": "assets/line-msg-06.webp", "width": 682, "height": 852, "caption": "11・12月のオンラインセミナー告知", "alt": "LINE公式アカウントの配信画像：11・12月のオンラインセミナー告知"}, {"src": "assets/line-msg-09.webp", "width": 682, "height": 682, "caption": "活用事例の投稿募集", "alt": "LINE公式アカウントの配信画像：活用事例の投稿募集"}, {"src": "assets/line-msg-07.webp", "width": 900, "height": 918, "caption": "校内研修 投稿大公開", "alt": "LINE公式アカウントの配信画像：校内研修 投稿大公開"}, {"src": "assets/line-banner-1.webp", "width": 900, "height": 900, "caption": "実践事例の紹介（千葉県松戸市立上本郷第二小学校）", "alt": "LINE公式アカウントの配信画像：実践事例の紹介（千葉県松戸市立上本郷第二小学校）"}, {"badge": "2点", "caption": "実践事例の紹介（千葉県・茨城県の小学校）", "slides": [{"src": "assets/line-case-saginuma.webp", "width": 1140, "height": 711, "caption": "実践事例の紹介（千葉県習志野市立鷺沼小学校）", "alt": "LINE公式アカウントの配信画像：導入5分で、ねらいを意識させる［発表ノート］教材"}, {"src": "assets/line-case-sugaya.webp", "width": 1140, "height": 647, "caption": "実践事例の紹介（茨城県ばら野学園 那珂市立菅谷西小学校）", "alt": "LINE公式アカウントの配信画像：「伝える」手段を選択できる1年生に"}]}, {"caption": "10・11月のオンラインセミナー告知", "slides": [{"src": "assets/line-card-seminar-1.webp", "width": 780, "height": 1028, "caption": "10・11月セミナーの開催案内", "alt": "LINE公式アカウントの配信画像：10・11月セミナーの開催案内"}, {"src": "assets/line-card-seminar-2.webp", "width": 780, "height": 1028, "caption": "「思考テンプレートで意見を整理しよう！」", "alt": "LINE公式アカウントの配信画像：「思考テンプレートで意見を整理しよう！」"}, {"src": "assets/line-card-seminar-3.webp", "width": 780, "height": 1028, "caption": "「効率よく教材を作ろう！」", "alt": "LINE公式アカウントの配信画像：「効率よく教材を作ろう！」"}, {"src": "assets/line-card-seminar-4.webp", "width": 780, "height": 1028, "caption": "「ライブ公開提出箱の操作方法を解説！」", "alt": "LINE公式アカウントの配信画像：「ライブ公開提出箱の操作方法を解説！」"}], "badge": "カード4枚"}, {"caption": "「先生教えて！」に届いた質問と先生方のコメント", "slides": [{"src": "assets/line-card-teacher-1.webp", "width": 780, "height": 701, "caption": "「先生教えて！」質問「三角形の敷き詰め教材を作成する方法は？」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」質問「三角形の敷き詰め教材を作成する方法は？」"}, {"src": "assets/line-card-teacher-2.webp", "width": 780, "height": 701, "caption": "「先生教えて！」コメント「図形のしき詰め教材を作りました！」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」コメント「図形のしき詰め教材を作りました！」"}, {"src": "assets/line-card-teacher-3.webp", "width": 780, "height": 701, "caption": "「先生教えて！」コメント「パワーポイントで作成できます！」", "alt": "LINE公式アカウントの配信画像：「先生教えて！」コメント「パワーポイントで作成できます！」"}], "badge": "カード3枚"}], "details": [], "tiles": true})-1;
 usb.pamph=projects.push({"title": "学習活動ソフトウェア「SKYMENU 2025」｜パンフレット", "description": "SKYMENU Pro 2025（コンピュータ教室向け）とSKYMENU Class 2025（タブレット端末向け）のパンフレット。表紙と中面のレイアウトを担当しました。", "images": [{"src": "assets/skymenu-pro-cover.webp", "width": 1407, "height": 2000, "caption": "SKYMENU Pro 2025｜表紙", "alt": "SKYMENU Pro 2025 パンフレットの表紙"}, {"src": "assets/skymenu-pro-spread.webp", "width": 2600, "height": 1849, "caption": "SKYMENU Pro 2025｜見開き", "alt": "SKYMENU Pro 2025 パンフレットの見開き"}, {"src": "assets/skymenu-class-cover.webp", "width": 1407, "height": 2000, "caption": "SKYMENU Class 2025｜表紙", "alt": "SKYMENU Class 2025 パンフレットの表紙"}, {"src": "assets/skymenu-class-spread.webp", "width": 2600, "height": 1847, "caption": "SKYMENU Class 2025｜見開き", "alt": "SKYMENU Class 2025 パンフレットの見開き"}], "details": []})-1;
 usb.flyers=projects.push({"title": "SKYMENU｜セミナー・コミュニティサイトのチラシ", "description": "SKYMENU Cloudのオンラインセミナー告知チラシなど。カスタマーサポートチームからの依頼を受け、通年でレイアウトを担当しました。", "images": [{"src": "assets/sky-seminar-flyer.webp", "width": 1406, "height": 2000, "caption": "SKYMENU Cloud オンラインセミナー", "alt": "SKYMENU Cloud オンラインセミナーの告知チラシ"}, {"src": "assets/sky-tcs-flyer.webp", "width": 1405, "height": 2000, "caption": "Teacher's Community Site・エキスパートTeacher募集", "alt": "SKYMENU Teacher's Community SiteとエキスパートTeacher募集のチラシ"}], "details": []})-1;
 usb.style=projects.push({"title": "採用情報誌「Skyスタイル」｜表紙", "description": "Ｓｋｙ株式会社の採用情報誌の表紙。「Skyスタイル Magazine Vol.12」と「好働力! Magazine」の2点を掲載しています。", "images": [{"src": "assets/sky-style-cover-1.webp", "width": 1407, "height": 2000, "caption": "Skyスタイル Magazine Vol.12", "alt": "採用情報誌 Skyスタイル Magazine Vol.12 の表紙"}, {"src": "assets/sky-style-cover-2.webp", "width": 1407, "height": 2000, "caption": "好働力! Magazine", "alt": "採用情報誌 好働力! Magazine の表紙"}], "details": []})-1;
@@ -577,6 +581,17 @@ usb.logoTool=projects.push({
   details:[],
   images:[{src:'assets/ai-logo.webp',width:1600,height:960,caption:'複数の表紙のロゴをまとめて差し替え（ロゴ・紙面は架空）',alt:'複数の紙面に入った同じロゴを、写真や文字を動かさずに、Pythonで新しいロゴへ一括で差し替える流れを示す図'}]
 })-1;
+// 点数の多い作品で、最初に見せる代表の画像。残りはボタンで開く（createGallery の pick）。
+const featuredImages=[
+  [projects[0],['ict-04','ict-01','ict-07','ict-12']],
+  [projects[1],['line-flyer-scan-2','line-chat','line-2023']],
+  [projects[usb.tankyu],['tq-flyer-front','tq-flyer-back','line-banner-3','tq-report-spread']],
+  [projects[usb.interview],['skysea-interview-1','column-1']],
+  [projects[8],['kldnews-flower-dress','kldnews-navy-tuxedo','kldnews-new-catalog']]
+];
+featuredImages.forEach(([project,names])=>{
+  project.images=project.images.map(item=>names.includes(item.src.slice(7,-5))?{...item,pick:true}:item);
+});
 const panels={profile:[],design:[{heading:'文教関連'},0,1,usb.line,{heading:"他媒体との連携",cross:true},usb.hapyo,usb.tankyu,usb.pamph,usb.flyers,usb.interview,usb.style,9,18,19,10,11,13,5,7,8,usb.logo,usb.anniversary],illustration:[3,14,15,16,17],research:[usb.xsol,4,6],ai:[aiStart,aiStart+1,aiStart+2,aiStart+3,usb.logoTool,aiStart+4,aiStart+5],student:[usb.cucumber,usb.phiten,usb.water,usb.otsu,usb.grad]};
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let workObserver;
@@ -671,7 +686,7 @@ function showView(view,{resetScroll=false}={}){
         image.append(li);});
     }else if(project.images){
       const featured=featuredProjects[project.title];
-      image=featured?createFeaturedGallery(project.images,featured,project.title):createGallery(project.images,project.title,project.allLabel);
+      image=featured?createFeaturedGallery(project.images,featured,project.title):createGallery(project.images,project.title,project.allLabel,project.tiles);
     }else{
       image=document.createElement('div');image.className='image-placeholder';image.setAttribute('role','img');image.setAttribute('aria-label',project.title+'の画像配置予定枠');const imageLabel=document.createElement('span');imageLabel.textContent='画像準備中';image.append(imageLabel);
     }
@@ -722,8 +737,9 @@ function openPageList(name,items,{numbered=false,work=false,start=0}={}){
  if(work&&items.length===2&&items.every(item=>itemRatio(item)>1))grid.classList.add('is-portrait-pair');
  items.forEach((item,i)=>{
    const figure=document.createElement('figure');
-   if(work&&(items.length===2||itemRatio(item)<.84))figure.classList.add('is-wide');
+   if(work&&(items.length===2||item.slides||itemRatio(item)<.84))figure.classList.add('is-wide');
    const caption=document.createElement('figcaption');caption.textContent=(i+1)+' / '+items.length+(numbered?' 見開き':'　'+(item.caption||''));
+   if(item.slides){figure.classList.add('is-cards');figure.append(caption,createSlider(item));grid.append(figure);return}
    const img=document.createElement('img');img.src=item.src;img.alt=item.alt;
    img.width=item.width;img.height=item.height;img.decoding='async';
    if(i>0)img.loading='lazy';
