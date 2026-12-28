@@ -478,8 +478,13 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .flyer-more[aria-expanded=true]:after{content:'−'}
 
 /* LINE配信の一覧：大きさのちがう画像を、同じ大きさの範囲に収める（背景は付けない） */
+.flyer-all-gallery>.is-tile{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.flyer-all-gallery>.is-tile[hidden]{display:none}
+.is-tile a{width:var(--tile-image);align-self:end}
 .is-tile a img{box-shadow:none}
-.tile-count{position:absolute;left:8px;bottom:8px;padding:3px 11px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6}
+.is-tile a:after{right:0;bottom:auto;top:calc(100% + 8px);background:#e6edfb;box-shadow:none}
+.is-tile figcaption{width:var(--tile-image);min-height:28px;padding-right:36px;box-sizing:border-box}
+.tile-count{display:block;width:fit-content;margin-bottom:5px;padding:2px 11px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6}
 /* 拡大表示の中のカードタイプ：横に並べ、入りきらないときは右へスライド */
 #image-viewer.viewer-work .viewer-report-grid>.is-cards{grid-column:1/-1}
 .card-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -494,3 +499,6 @@ body.viewer-open{overflow:hidden}#image-viewer{position:fixed;inset:0;width:100v
 .card-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0 0 3px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .card-arrow:disabled{opacity:.35;cursor:default}
 .card-arrow:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}
+.mark-before,.mark-after{font-weight:700}
+.mark-before{color:#738099}
+.mark-after{color:#245ac4}
